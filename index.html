@@ -1586,23 +1586,23 @@
           <article class="ledger-col">
             <div class="ledger-head">
               <span class="ledger-id">M3 · PURE GAME AI (NO LLM)</span>
-              <span class="tag tag-patina"><span class="tag-dot tag-dot-patina" aria-hidden="true"></span>Zero-GPU CPU</span>
+              <span class="tag tag-vermilion"><span class="tag-dot tag-dot-vermilion" aria-hidden="true"></span>Kill-Tested · Reject As-Is</span>
             </div>
             <h3 class="ledger-name">StealthPlan</h3>
             <p class="ledger-role">
-              Retrospective Deceptive Path Planning with raycast-scored active occlusion (lights-out &amp; doors) and walk-only alibi preservation after secret vent escapes. Top venue fit (<code>D1 = 5/5</code>).
+              Pure-Python egocentric spatial occlusion &amp; alibi-consistent escape planner. First direction to achieve <strong>Dual <code>ACCEPT (+2)</code></strong> on paper (<code>4.17/4.17</code>), then dropped to <strong>Dual <code>REJECT (-2)</code></strong> (<code>2.67/2.33</code>) across 1,120 real headless KarasuEngine games (tied <code>188/255</code> vs fair <code>Greedy</code>, inert alibi-venting, and <code>BuddySystem</code> backfire).
             </p>
             <div class="ledger-scores">
               <div class="score-line">
-                <span class="score-line-label">Cold CoG AC (v2)</span>
-                <span class="score-line-val">3.83 <span class="tag tag-patina">Weak Accept +1</span></span>
+                <span class="score-line-label">Pre-Pilot (M3-v3)</span>
+                <span class="score-line-val">4.17 / 4.17 <span class="tag tag-patina">Dual Accept +2</span></span>
               </div>
               <div class="score-line">
-                <span class="score-line-label">Cold ML / Eval (v2)</span>
-                <span class="score-line-val">3.67 <span class="tag tag-patina">Weak Accept +1</span></span>
+                <span class="score-line-label">Post-Pilot (1,120 games)</span>
+                <span class="score-line-val">2.67 / 2.33 <span class="tag tag-vermilion">Reject -2</span></span>
               </div>
               <button type="button" class="ledger-action" data-jump-tab="m3">
-                <span>Inspect StealthPlan &amp; 4-step story</span>
+                <span>Inspect 1,120-game kill test</span>
                 <span aria-hidden="true">→</span>
               </button>
             </div>
@@ -2147,65 +2147,94 @@
             </figcaption>
           </figure>
 
-          <h4>Blind Cold-Review Scores (<code>COG-RUBRIC-v1.0</code>)</h4>
+          <h4>Blind Cold-Review &amp; Real-Engine Kill-Test Audit (<code>COG-RUBRIC-v1.0</code>)</h4>
           <div class="note-box is-verified">
             <div class="note-title">
               <span class="tag-dot tag-dot-patina" aria-hidden="true"></span>
-              Progression: Initial v1 (3.83 / 3.83) → Formalized v2 (3.83 / 3.67 · Dual Weak Accept +1)
+              Pre-Pilot Design Progression: v1 (3.83/3.83) → v2 (3.83/3.67) → v3 (4.17 / 4.17 · First Dual ACCEPT +2!)
             </div>
             <p>
-              <code>StealthPlan</code> is the first and only direction to earn <strong>Dual <code>WEAK ACCEPT (+1)</code></strong> from zero-history cold reviewers and the only method reaching <strong><code>D1 = 5/5</code></strong> (unmistakable core IEEE CoG Game-AI contribution).
+              After adding per-living-crew-droid witness anchors, vent-emergence walk-alibi sufficiency, cleanly uncoupled <code>no_alibi</code> ablation, organic buddy pairing, and map-agnostic features, <code>StealthPlan (v3)</code> became the <strong>first direction to earn Dual <code>ACCEPT (+2)</code></strong> on paper (<code>D1=5, D2=4, D3=4, D4=4, D5=4, D6=4</code> from both zero-history reviewers).
             </p>
+          </div>
+
+          <div class="note-box" style="border-left: 3px solid var(--ks-vermilion); background: var(--ks-vermilion-soft);">
+            <div class="note-title" style="color: var(--ks-vermilion);">
+              <span class="tag-dot tag-dot-vermilion" aria-hidden="true"></span>
+              Post-Pilot Real-Engine Kill Test (1,120 Paired KarasuEngine Games · exp/m3-stealthplan): Dual REJECT (-2) As-Is
+            </div>
+            <p>
+              Implemented in pure Python stdlib (<code>1,150/1,150</code> tests passing, 0 crashes, 0/300 noiseless Map 1 alibi FPs) and tested across <strong>700 Map 1 games</strong> (<code>N=50</code> paired seeds) + <strong>420 zero-shot Held-Out Map 2 games</strong> (<code>N=35</code> disjoint seeds). Versus naive <code>RuleBot</code>, <code>StealthPlan</code> wins strongly (<code>+22 to +38 pp</code>, <code>p=0.0002–0.027</code>) with <code>+25 to +39 pp</code> occlusion conversion above shuffled chance and <code>0</code> meltdown cheese. <strong>However, against fair non-strawman <code>GreedyIsolationBot</code>, <code>StealthPlan</code> tied dead-even pooled across all 255 paired seeds (<code>188/255</code> each; <code>0/6</code> significant cells on unbiased All-Seeds WR)</strong>:
+            </p>
+            <ul>
+              <li><strong>Alibi-venting pillar is inert in 6p play:</strong> <code>no_vent</code> (<code>0.0 pp</code> Map 1) and <code>no_alibi</code> (<code>0.0 pp</code> Map 1; <code>+2.9 pp</code>, <code>p=1.0</code> Map 2) do not move win rate because walking escapes already hit 95–99% unwitnessed share.</li>
+              <li><strong>Occlusion backfires vs. <code>BuddySystemCrew</code>:</strong> <code>StealthPlan</code> lost to <code>Greedy</code> on both maps (<code>−10.0 pp</code> Map 1; <code>−14.3 pp</code> Map 2 All-Seeds), and on compact Map 2 static LoS occlusion spiked ejections from <code>0</code> (<code>no_occlusion</code>) to <code>6</code> (<code>−22.2 pp</code> Fin WR).</li>
+              <li><strong>Only directional edge:</strong> Against <code>GeodesicAlibiCrew</code>, pooled <code>+11.8 pp</code> All-Seeds over <code>Greedy</code> (<code>0</code> vs <code>8</code> ejections, <code>p=0.064</code>) and <code>+9.4 pp</code> over <code>no_occlusion</code> (<code>p=0.039</code>).</li>
+            </ul>
           </div>
 
           <div class="rubric-strip">
             <div class="reviewer-box">
               <div class="reviewer-top">
-                <span class="reviewer-name">Cold IEEE CoG Area Chair (v2)</span>
-                <span class="reviewer-mean">3.83 <span class="tag tag-patina">Weak Accept +1</span></span>
+                <span class="reviewer-name">Pre-Pilot CoG AC &amp; ML/Eval (v3)</span>
+                <span class="reviewer-mean">4.17 / 4.17 <span class="tag tag-patina">Dual Accept +2</span></span>
               </div>
               <div class="dim-pills">
                 <span class="dim-pill score-5">D1: 5</span>
                 <span class="dim-pill score-4">D2: 4</span>
-                <span class="dim-pill">D3: 3</span>
+                <span class="dim-pill score-4">D3: 4</span>
                 <span class="dim-pill score-4">D4: 4</span>
-                <span class="dim-pill">D5: 3</span>
+                <span class="dim-pill score-4">D5: 4</span>
                 <span class="dim-pill score-4">D6: 4</span>
               </div>
             </div>
             <div class="reviewer-box">
               <div class="reviewer-top">
-                <span class="reviewer-name">Cold ML / Eval Methodologist (v2)</span>
-                <span class="reviewer-mean">3.67 <span class="tag tag-patina">Weak Accept +1</span></span>
+                <span class="reviewer-name">Post-Pilot CoG AC (1,120 games)</span>
+                <span class="reviewer-mean">2.67 <span class="tag tag-vermilion">Reject -2</span></span>
               </div>
               <div class="dim-pills">
-                <span class="dim-pill score-5">D1: 5</span>
-                <span class="dim-pill score-4">D2: 4</span>
+                <span class="dim-pill score-4">D1: 4</span>
+                <span class="dim-pill">D2: 2</span>
                 <span class="dim-pill">D3: 3</span>
-                <span class="dim-pill score-4">D4: 4</span>
-                <span class="dim-pill">D5: 3</span>
+                <span class="dim-pill">D4: 2</span>
+                <span class="dim-pill">D5: 2</span>
+                <span class="dim-pill">D6: 3</span>
+              </div>
+            </div>
+            <div class="reviewer-box">
+              <div class="reviewer-top">
+                <span class="reviewer-name">Post-Pilot ML / Eval (1,120 games)</span>
+                <span class="reviewer-mean">2.33 <span class="tag tag-vermilion">Reject -2 (G3 FAIL)</span></span>
+              </div>
+              <div class="dim-pills">
+                <span class="dim-pill">D1: 3</span>
+                <span class="dim-pill">D2: 2</span>
+                <span class="dim-pill">D3: 3</span>
+                <span class="dim-pill">D4: 1</span>
+                <span class="dim-pill">D5: 2</span>
                 <span class="dim-pill">D6: 3</span>
               </div>
             </div>
           </div>
 
-          <h4>Exact 4 Small Fixes to Reach <code>ACCEPT (+2)</code> (Mean ≥ 4.0, Min ≥ 4)</h4>
+          <h4>Empirical Decision: <code>KILL AS-IS</code> (Or 1 Strictly Gated Fix Sprint)</h4>
           <ol class="fix-list">
             <li>
               <span class="fix-idx">1</span>
-              <div><strong>Per-living-crewmate anchor dictionary (fixing victim-overwrite):</strong> Maintain each surviving crewmate's last observation of the infiltrator separately so eliminating a witness never overwrites or corrupts the walk-only anchors still held by living crewmates.</div>
+              <div><strong>Drop alibi-venting from headline claims</strong> (empirically dead weight at <code>0.0–2.9 pp</code>) unless a dense layout makes venting load-bearing (<code>≥ +8 pp, p &lt; 0.05</code>).</div>
             </li>
             <li>
               <span class="fix-idx">2</span>
-              <div><strong>Vent-exit witness check:</strong> Explicitly check raycast visibility at the destination vent before popping out so the escape itself isn't caught red-handed.</div>
+              <div><strong>Replace static LoS with dynamic time-to-LoS arrival margin + pair-splitting:</strong> Veto occluded kills if a buddy can reach the corpse/exit before recovery, and break buddy pairs actively to cut 17–36% timeouts below 5%.</div>
             </li>
             <li>
               <span class="fix-idx">3</span>
-              <div><strong>Map-agnostic features for <code>MaskablePPO</code>:</strong> Supply the RL baseline with relative, topology-invariant spatial features so it generalizes fairly across held-out maps instead of overfitting fixed room coordinates (lifts <code>D3: 3 → 4</code>).</div>
+              <div><strong>Fix <code>action_helpers.find_room_at</code> Map-1 fallback</strong> (eliminating all 7 spurious Map-2 corridor-to-Atrium alibi FPs).</div>
             </li>
             <li>
               <span class="fix-idx">4</span>
-              <div><strong>Two-table consolidation:</strong> Consolidate secondary ablations into two crisp, readable tables so the full paper fits comfortably inside the 8-page IEEE double-column cap (lifts <code>D5: 3 → 4</code>).</div>
+              <div><strong>Hard Kill-Switch Gate (<code>N ≥ 100</code> fresh seeds/cell):</strong> Must hit <code>SP − Greedy ≥ +8–10 pp</code> All-Seeds WR (Holm <code>p &lt; 0.05</code>) on <code>alibi</code> on both maps, positive on <code>buddy</code>, and <code>≤ SP_no_occlusion</code> ejections — else <strong>KILL M3 permanently</strong>.</div>
             </li>
           </ol>
         </article>
@@ -2279,15 +2308,15 @@
               </tr>
               <tr>
                 <td><strong>Cold CoG AC Score</strong></td>
-                <td><span class="num"><strong>4.00</strong></span> <span class="tag tag-patina">Weak Accept +1</span><br><span class="mono" style="font-size:0.76rem;color:var(--ks-text-muted)">(5, 4, 4, 4, 3, 4) · v6</span></td>
+                <td><span class="num"><strong>4.00 → 3.33</strong></span> <span class="tag tag-slate">Post-Pilot Borderline</span><br><span class="mono" style="font-size:0.76rem;color:var(--ks-text-muted)">v6 design 4.00 · 9B kill test 3.33</span></td>
                 <td class="col-highlight"><span class="num"><strong>3.00</strong></span> <span class="tag tag-vermilion">Weak Reject</span><br><span class="mono" style="font-size:0.76rem;color:var(--ks-text-muted)">(4, 4, 3, 2, 3, 2)</span></td>
-                <td><span class="num"><strong>3.83</strong></span> <span class="tag tag-patina">Weak Accept +1</span><br><span class="mono" style="font-size:0.76rem;color:var(--ks-text-muted)">(5, 4, 3, 4, 3, 4)</span></td>
+                <td><span class="num"><strong>4.17 → 2.67</strong></span> <span class="tag tag-vermilion">Post-Pilot Reject -2</span><br><span class="mono" style="font-size:0.76rem;color:var(--ks-text-muted)">v3 design 4.17 · 1,120-game audit 2.67</span></td>
               </tr>
               <tr>
                 <td><strong>Cold ML / Eval Score</strong></td>
-                <td><span class="num"><strong>4.00</strong></span> <span class="tag tag-patina">Weak Accept +1</span><br><span class="mono" style="font-size:0.76rem;color:var(--ks-text-muted)">(5, 4, 4, 4, 3, 4) · v6</span></td>
+                <td><span class="num"><strong>4.00 → 3.17</strong></span> <span class="tag tag-slate">Post-Pilot Borderline</span><br><span class="mono" style="font-size:0.76rem;color:var(--ks-text-muted)">v6 design 4.00 · 9B kill test 3.17</span></td>
                 <td class="col-highlight"><span class="num"><strong>2.83</strong></span> <span class="tag tag-vermilion">Weak Reject</span><br><span class="mono" style="font-size:0.76rem;color:var(--ks-text-muted)">(4, 4, 2, 2, 3, 2)</span></td>
-                <td><span class="num"><strong>3.67</strong></span> <span class="tag tag-patina">Weak Accept +1</span><br><span class="mono" style="font-size:0.76rem;color:var(--ks-text-muted)">(5, 4, 3, 4, 3, 3)</span></td>
+                <td><span class="num"><strong>4.17 → 2.33</strong></span> <span class="tag tag-vermilion">Post-Pilot Reject -2</span><br><span class="mono" style="font-size:0.76rem;color:var(--ks-text-muted)">v3 design 4.17 · 1,120-game audit 2.33</span></td>
               </tr>
             </tbody>
           </table>
