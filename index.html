@@ -1,0 +1,2667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="IEEE CoG 2027 method-driven research directions (M1: SpatioMem, M2: VeriPlay, M3: StealthPlan), grounded evaluation rubric COG-RUBRIC-v1.0, prior art comparison, and 15-round blind audit log.">
+  <title>IEEE CoG 2027 — Method-Driven Research Directions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Paper & Ink — neutral chroma-0 surfaces (pbakaus/impeccable DESIGN.md) */
+      --ks-paper: oklch(97.8% 0 0);
+      --ks-paper-raised: oklch(99.6% 0 0);
+      --ks-paper-deep: oklch(94.6% 0 0);
+      --ks-gray: oklch(91.2% 0 0);
+      --ks-gray-2: oklch(85.5% 0 0);
+
+      --ks-ink: oklch(14% 0 0);
+      --ks-text: oklch(23% 0 0);
+      --ks-text-muted: oklch(45% 0 0);
+      --ks-text-faint: oklch(54% 0 0);
+
+      --ks-rule: oklch(14% 0 0 / 0.10);
+      --ks-rule-strong: oklch(14% 0 0 / 0.22);
+
+      /* Kinpaku — gold is jewelry: fills tags, active LED dot, selection tint; NEVER text on paper */
+      --ks-kinpaku: oklch(84% 0.18 82);
+      --ks-kinpaku-vivid: oklch(87% 0.19 85);
+      --ks-kinpaku-soft: oklch(94.5% 0.055 84);
+      --ks-on-gold: oklch(15% 0.02 90);
+
+      /* Patina — verified passes, focus outlines, active wayfinding (>=4.5:1 on paper) */
+      --ks-patina: oklch(62% 0.11 188);
+      --ks-patina-deep: oklch(42% 0.085 188);
+      --ks-patina-ink: oklch(34% 0.08 188);
+      --ks-patina-soft: oklch(94.5% 0.026 188);
+
+      /* Vermilion — strictly failures, rejects, blockers (>=4.5:1 on paper) */
+      --ks-vermilion: oklch(48% 0.16 30);
+      --ks-vermilion-soft: oklch(95% 0.03 30);
+
+      /* Neutral state for Borderline */
+      --ks-slate-ink: oklch(38% 0.02 250);
+      --ks-slate-soft: oklch(93.5% 0.008 250);
+
+      /* Paper hardware elevation — strictly on interactive controls */
+      --ks-cap-lift:
+        inset 0 1px 0 oklch(100% 0 0 / 0.92),
+        0 1px 0 oklch(14% 0 0 / 0.14),
+        0 2px 4px oklch(14% 0 0 / 0.08);
+      --ks-cap-press: inset 0 1px 2px oklch(14% 0 0 / 0.16);
+      --ks-track-recess:
+        inset 0 1px 3px oklch(14% 0 0 / 0.14),
+        inset 0 -1px 0 oklch(100% 0 0 / 0.72);
+      --ks-led: 0 0 0 1px oklch(14% 0 0 / 0.14), 0 0 5px oklch(84% 0.18 82 / 0.65);
+
+      /* Typography */
+      --font-display: "Newsreader", Georgia, "Times New Roman", serif;
+      --font-body: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+      /* Radii */
+      --r-xs: 2px;
+      --r-sm: 4px;
+      --r-md: 8px;
+      --r-panel: 12px;
+      --r-pill: 999px;
+
+      /* Layout metrics */
+      --rail-w: 224px;
+      --content-max: 860px;
+      --measure: 66ch;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 72px;
+      background: var(--ks-paper);
+      color: var(--ks-text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      margin: 0;
+      background: var(--ks-paper);
+      color: var(--ks-text);
+      overflow-x: clip;
+    }
+
+    /* Themed browser surfaces */
+    ::selection {
+      background: var(--ks-kinpaku-soft);
+      color: var(--ks-ink);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--ks-patina);
+      outline-offset: 2px;
+      border-radius: var(--r-xs);
+    }
+
+    ::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--ks-paper-deep);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--ks-gray-2);
+      border: 2px solid var(--ks-paper-deep);
+      border-radius: var(--r-pill);
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--ks-text-faint);
+    }
+
+    a {
+      color: var(--ks-patina-deep);
+      text-underline-offset: 0.2em;
+      text-decoration-thickness: 1px;
+    }
+    a:hover {
+      color: var(--ks-patina-ink);
+    }
+
+    /* Typography roles */
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      color: var(--ks-ink);
+      font-weight: 500;
+      text-wrap: balance;
+      margin: 0;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4.2vw, 3rem);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+    }
+
+    h2 {
+      font-size: clamp(1.5rem, 2.6vw, 1.95rem);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-top: 3.5rem;
+      margin-bottom: 0.85rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--ks-rule);
+    }
+
+    h3 {
+      font-size: clamp(1.18rem, 1.8vw, 1.38rem);
+      line-height: 1.28;
+      letter-spacing: -0.015em;
+      margin-top: 1.75rem;
+      margin-bottom: 0.55rem;
+    }
+
+    h4 {
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      letter-spacing: -0.005em;
+      color: var(--ks-ink);
+      margin-top: 1.25rem;
+      margin-bottom: 0.4rem;
+    }
+
+    p {
+      margin: 0 0 1rem;
+      max-width: var(--measure);
+      text-wrap: pretty;
+    }
+
+    ul, ol {
+      margin: 0 0 1.15rem;
+      padding-left: 1.35rem;
+      max-width: var(--measure);
+    }
+
+    li {
+      margin-bottom: 0.45rem;
+      text-wrap: pretty;
+    }
+
+    strong {
+      font-weight: 600;
+      color: var(--ks-ink);
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.86em;
+      background: var(--ks-paper-deep);
+      color: var(--ks-ink);
+      padding: 0.1em 0.36em;
+      border-radius: var(--r-xs);
+      border: 1px solid var(--ks-rule);
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .num {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Skip link */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 8px;
+      background: var(--ks-ink);
+      color: var(--ks-paper-raised);
+      padding: 8px 14px;
+      border-radius: var(--r-sm);
+      z-index: 200;
+      text-decoration: none;
+      font-size: 0.875rem;
+    }
+    .skip-link:focus {
+      left: 12px;
+    }
+
+    /* Top Document Masthead Bar */
+    .masthead {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: var(--ks-paper-raised);
+      border-bottom: 1px solid var(--ks-rule-strong);
+    }
+
+    .masthead-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--ks-ink);
+      min-width: 0;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: var(--r-pill);
+      background: var(--ks-kinpaku);
+      box-shadow: var(--ks-led);
+      flex: 0 0 auto;
+    }
+
+    .brand-wordmark {
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    @media (min-width: 560px) {
+      .masthead-inner {
+        padding: 10px 20px;
+        gap: 16px;
+      }
+      .brand-mark {
+        gap: 10px;
+      }
+      .brand-wordmark {
+        font-size: 0.78rem;
+        letter-spacing: 0.1em;
+      }
+    }
+
+    .masthead-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ks-text-muted);
+      white-space: nowrap;
+      flex: 0 0 auto;
+    }
+
+    .masthead-date {
+      display: none;
+    }
+
+    @media (min-width: 560px) {
+      .masthead-date {
+        display: inline;
+      }
+      .masthead-meta {
+        font-size: 0.75rem;
+        gap: 12px;
+      }
+    }
+
+    .masthead-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      border-radius: var(--r-sm);
+      background: var(--ks-paper-deep);
+      color: var(--ks-ink);
+      border: 1px solid var(--ks-rule);
+      font-weight: 500;
+    }
+
+    /* Mobile quick jump strip (shown < 1040px) */
+    .mobile-nav {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 8px 16px;
+      background: var(--ks-paper);
+      border-bottom: 1px solid var(--ks-rule);
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .mobile-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .mobile-nav a {
+      flex: 0 0 auto;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: var(--ks-text-muted);
+      text-decoration: none;
+      padding: 6px 10px;
+      border-radius: var(--r-sm);
+      background: var(--ks-paper-raised);
+      border: 1px solid var(--ks-rule);
+      min-height: 34px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .mobile-nav a.is-active {
+      color: var(--ks-patina-ink);
+      background: var(--ks-patina-soft);
+      border-color: oklch(62% 0.11 188 / 0.35);
+    }
+
+    /* Page Shell: Left Wayfinding Rail + Calm Reading Column */
+    .shell {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 28px 20px 80px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 36px;
+    }
+
+    .rail {
+      display: none;
+    }
+
+    .main-col {
+      min-width: 0;
+      max-width: var(--content-max);
+    }
+
+    @media (min-width: 1040px) {
+      .mobile-nav {
+        display: none;
+      }
+      .shell {
+        padding: 40px 28px 96px;
+        grid-template-columns: var(--rail-w) minmax(0, 1fr);
+        gap: 52px;
+        align-items: start;
+      }
+      .rail {
+        display: block;
+        position: sticky;
+        top: 68px;
+        padding-top: 6px;
+      }
+    }
+
+    /* Left Navigation Rail */
+    .rail-label {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ks-text-faint);
+      margin-bottom: 10px;
+      padding-left: 10px;
+    }
+
+    .rail-list {
+      list-style: none;
+      margin: 0 0 24px;
+      padding: 0;
+      border-left: 1px solid var(--ks-rule);
+    }
+
+    .rail-list li {
+      margin: 0;
+    }
+
+    .rail-link {
+      display: block;
+      padding: 6px 10px 6px 12px;
+      font-size: 0.84rem;
+      line-height: 1.35;
+      color: var(--ks-text-muted);
+      text-decoration: none;
+      border-left: 2px solid transparent;
+      margin-left: -1px;
+      transition: color 140ms ease, border-color 140ms ease, background-color 140ms ease;
+    }
+
+    .rail-link:hover {
+      color: var(--ks-ink);
+      background: var(--ks-paper-deep);
+    }
+
+    .rail-link.is-active {
+      color: var(--ks-patina-ink);
+      font-weight: 600;
+      border-left-color: var(--ks-patina-deep);
+    }
+
+    .rail-sub {
+      padding-left: 22px;
+      font-size: 0.79rem;
+    }
+
+    .rail-facts {
+      border-top: 1px solid var(--ks-rule);
+      padding-top: 14px;
+      padding-left: 10px;
+      font-size: 0.78rem;
+      color: var(--ks-text-muted);
+    }
+
+    .rail-facts dl {
+      margin: 0;
+      display: grid;
+      gap: 8px;
+    }
+    .rail-facts dt {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ks-text-faint);
+    }
+    .rail-facts dd {
+      margin: 2px 0 0;
+      color: var(--ks-ink);
+      font-weight: 500;
+    }
+
+    /* Hero / Opening */
+    .hero {
+      padding-bottom: 24px;
+    }
+
+    .hero-lede {
+      font-size: 1.08rem;
+      line-height: 1.62;
+      color: var(--ks-text);
+      margin-top: 14px;
+      margin-bottom: 20px;
+      max-width: 64ch;
+    }
+
+    .spec-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      padding: 12px 16px;
+      background: var(--ks-paper-raised);
+      border: 1px solid var(--ks-rule);
+      border-radius: var(--r-md);
+      margin-bottom: 26px;
+      font-size: 0.84rem;
+    }
+
+    .spec-item {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .spec-key {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ks-text-faint);
+    }
+
+    .spec-val {
+      color: var(--ks-ink);
+      font-weight: 500;
+    }
+
+    /* Semantic Tags (Impeccable Severity & Jewelry rules) */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      line-height: 1;
+      padding: 4px 7px;
+      border-radius: var(--r-xs);
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+
+    .tag-gold {
+      background: var(--ks-kinpaku);
+      color: var(--ks-on-gold);
+    }
+
+    .tag-patina {
+      background: var(--ks-patina-soft);
+      color: var(--ks-patina-ink);
+      border: 1px solid oklch(62% 0.11 188 / 0.30);
+    }
+
+    .tag-vermilion {
+      background: var(--ks-vermilion-soft);
+      color: var(--ks-vermilion);
+      border: 1px solid oklch(48% 0.16 30 / 0.28);
+    }
+
+    .tag-slate {
+      background: var(--ks-slate-soft);
+      color: var(--ks-slate-ink);
+      border: 1px solid var(--ks-rule-strong);
+    }
+
+    .tag-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: var(--r-pill);
+      flex: 0 0 auto;
+    }
+    .tag-dot-gold {
+      background: var(--ks-kinpaku);
+      box-shadow: var(--ks-led);
+    }
+    .tag-dot-patina {
+      background: var(--ks-patina-deep);
+    }
+    .tag-dot-vermilion {
+      background: var(--ks-vermilion);
+    }
+    .tag-dot-slate {
+      background: var(--ks-slate-ink);
+    }
+
+    /* 3-Method Candidate Ledger (Quick-Compare Strip) */
+    .ledger {
+      display: grid;
+      grid-template-columns: 1fr;
+      background: var(--ks-paper-raised);
+      border: 1px solid var(--ks-rule-strong);
+      border-radius: var(--r-panel);
+      overflow: hidden;
+    }
+
+    @media (min-width: 760px) {
+      .ledger {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .ledger-col {
+      padding: 18px 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      border-bottom: 1px solid var(--ks-rule);
+      background: var(--ks-paper-raised);
+    }
+
+    .ledger-col:last-child {
+      border-bottom: 0;
+    }
+
+    @media (min-width: 760px) {
+      .ledger-col {
+        border-bottom: 0;
+        border-right: 1px solid var(--ks-rule);
+      }
+      .ledger-col:last-child {
+        border-right: 0;
+      }
+    }
+
+    .ledger-col.is-favorite {
+      background: oklch(98.8% 0.012 84);
+    }
+
+    .ledger-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ledger-id {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--ks-text-muted);
+    }
+
+    .ledger-name {
+      font-family: var(--font-display);
+      font-size: 1.42rem;
+      font-weight: 500;
+      line-height: 1.15;
+      color: var(--ks-ink);
+      margin: 2px 0 0;
+    }
+
+    .ledger-role {
+      font-size: 0.84rem;
+      color: var(--ks-text-muted);
+      line-height: 1.45;
+      margin: 0;
+    }
+
+    .ledger-scores {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--ks-rule);
+      display: grid;
+      gap: 6px;
+    }
+
+    .score-line {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.8rem;
+    }
+
+    .score-line-label {
+      color: var(--ks-text-muted);
+    }
+
+    .score-line-val {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      color: var(--ks-ink);
+    }
+
+    .ledger-action {
+      margin-top: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 8px 11px;
+      min-height: 38px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--ks-ink);
+      background: var(--ks-paper-deep);
+      border: 1px solid var(--ks-rule);
+      border-radius: var(--r-sm);
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 140ms ease, box-shadow 140ms ease;
+    }
+
+    .ledger-action:hover {
+      background: var(--ks-paper-raised);
+      box-shadow: var(--ks-cap-lift);
+      color: var(--ks-ink);
+    }
+
+    .ledger-action:active {
+      box-shadow: var(--ks-cap-press);
+    }
+
+    /* Figures & Diagrams */
+    .figure-frame {
+      margin: 20px 0 26px;
+      background: var(--ks-paper-raised);
+      border: 1px solid var(--ks-rule-strong);
+      border-radius: var(--r-panel);
+      padding: 16px;
+    }
+
+    .svg-scroll {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .figure-frame svg {
+      display: block;
+      width: 100%;
+      min-width: 580px;
+      height: auto;
+    }
+
+    .figure-caption {
+      margin: 12px 0 0;
+      padding-top: 10px;
+      border-top: 1px solid var(--ks-rule);
+      font-size: 0.83rem;
+      color: var(--ks-text-muted);
+      max-width: none;
+    }
+
+    /* Segmented Paper Hardware Control (Method Switcher) */
+    .method-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 16px 0 22px;
+    }
+
+    .segmented {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 4px;
+      background: var(--ks-paper-deep);
+      border-radius: var(--r-md);
+      box-shadow: var(--ks-track-recess);
+      max-width: 100%;
+    }
+
+    .seg-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--ks-text-muted);
+      font-family: var(--font-body);
+      font-size: 0.86rem;
+      font-weight: 500;
+      padding: 8px 13px;
+      min-height: 40px;
+      border-radius: 5px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: background-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
+    }
+
+    .seg-btn:hover {
+      color: var(--ks-ink);
+    }
+
+    .seg-btn[aria-selected="true"] {
+      background: var(--ks-paper-raised);
+      color: var(--ks-ink);
+      font-weight: 600;
+      box-shadow: var(--ks-cap-lift);
+    }
+
+    .seg-btn .mono-code {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ks-text-faint);
+    }
+    .seg-btn[aria-selected="true"] .mono-code {
+      color: var(--ks-patina-deep);
+    }
+
+    .view-toggle {
+      appearance: none;
+      background: var(--ks-paper-raised);
+      border: 1px solid var(--ks-rule-strong);
+      color: var(--ks-ink);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 8px 12px;
+      min-height: 40px;
+      border-radius: var(--r-sm);
+      cursor: pointer;
+      transition: background-color 140ms ease, box-shadow 140ms ease;
+    }
+
+    .view-toggle:hover {
+      box-shadow: var(--ks-cap-lift);
+    }
+
+    .view-toggle[aria-pressed="true"] {
+      background: var(--ks-patina-soft);
+      color: var(--ks-patina-ink);
+      border-color: oklch(62% 0.11 188 / 0.40);
+    }
+
+    /* Method Panel */
+    .method-panel {
+      background: var(--ks-paper-raised);
+      border: 1px solid var(--ks-rule-strong);
+      border-radius: var(--r-panel);
+      padding: 24px 22px;
+      margin-bottom: 20px;
+    }
+
+    .method-panel[hidden] {
+      display: none;
+    }
+
+    @media (min-width: 640px) {
+      .method-panel {
+        padding: 28px 30px;
+      }
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px 18px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--ks-rule);
+      margin-bottom: 20px;
+    }
+
+    .panel-title-group h3 {
+      margin: 0 0 6px;
+      font-size: clamp(1.45rem, 2.5vw, 1.8rem);
+    }
+
+    .panel-subtitle {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--ks-text-muted);
+      max-width: 58ch;
+    }
+
+    .panel-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    /* Key Facts Key-Value Strip inside Method Panel */
+    .fact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      padding: 14px 16px;
+      background: var(--ks-paper);
+      border: 1px solid var(--ks-rule);
+      border-radius: var(--r-md);
+      margin: 16px 0 22px;
+    }
+
+    .fact-cell dt {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--ks-text-faint);
+      margin-bottom: 3px;
+    }
+
+    .fact-cell dd {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--ks-ink);
+      font-weight: 500;
+      line-height: 1.4;
+    }
+
+    /* Callout Notes (No side-stripe borders! Full hairline + gentle tonal fill) */
+    .note-box {
+      padding: 14px 16px;
+      border-radius: var(--r-md);
+      border: 1px solid var(--ks-rule-strong);
+      background: var(--ks-paper);
+      margin: 16px 0 20px;
+      font-size: 0.92rem;
+    }
+
+    .note-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .note-box.is-evidence {
+      background: var(--ks-vermilion-soft);
+      border-color: oklch(48% 0.16 30 / 0.25);
+    }
+
+    .note-box.is-verified {
+      background: var(--ks-patina-soft);
+      border-color: oklch(62% 0.11 188 / 0.30);
+    }
+
+    .note-title {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ks-ink);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Rubric Vector Strip inside Method Panel */
+    .rubric-strip {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin: 14px 0 20px;
+    }
+
+    @media (min-width: 680px) {
+      .rubric-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .reviewer-box {
+      padding: 13px 15px;
+      border: 1px solid var(--ks-rule);
+      border-radius: var(--r-md);
+      background: var(--ks-paper);
+    }
+
+    .reviewer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .reviewer-name {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ks-ink);
+    }
+
+    .reviewer-mean {
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--ks-ink);
+    }
+
+    .dim-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 6px;
+    }
+
+    .dim-pill {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-variant-numeric: tabular-nums;
+      padding: 3px 6px;
+      border-radius: var(--r-xs);
+      background: var(--ks-paper-raised);
+      border: 1px solid var(--ks-rule);
+      color: var(--ks-text);
+    }
+
+    .dim-pill.score-5, .dim-pill.score-4 {
+      background: var(--ks-patina-soft);
+      border-color: oklch(62% 0.11 188 / 0.30);
+      color: var(--ks-patina-ink);
+      font-weight: 600;
+    }
+
+    .dim-pill.score-2, .dim-pill.score-1 {
+      background: var(--ks-vermilion-soft);
+      border-color: oklch(48% 0.16 30 / 0.28);
+      color: var(--ks-vermilion);
+      font-weight: 600;
+    }
+
+    /* StealthPlan 4-Step Walkthrough Sequence */
+    .story-steps {
+      list-style: none;
+      padding: 0;
+      margin: 14px 0 22px;
+      max-width: none;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 680px) {
+      .story-steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .story-step {
+      padding: 14px 16px;
+      background: var(--ks-paper);
+      border: 1px solid var(--ks-rule);
+      border-radius: var(--r-md);
+      margin: 0;
+    }
+
+    .story-step-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: var(--r-sm);
+      background: var(--ks-ink);
+      color: var(--ks-paper-raised);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      flex: 0 0 auto;
+    }
+
+    .story-step-title {
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--ks-ink);
+    }
+
+    .story-step p {
+      margin: 0;
+      font-size: 0.87rem;
+      color: var(--ks-text);
+      line-height: 1.5;
+    }
+
+    /* Numbered Fix / Blocker List */
+    .fix-list {
+      list-style: none;
+      padding: 0;
+      margin: 10px 0 4px;
+      max-width: var(--measure);
+      display: grid;
+      gap: 9px;
+    }
+
+    .fix-list li {
+      display: grid;
+      grid-template-columns: 24px minmax(0, 1fr);
+      gap: 10px;
+      align-items: start;
+      margin: 0;
+      font-size: 0.92rem;
+    }
+
+    .fix-idx {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      width: 24px;
+      height: 24px;
+      border-radius: var(--r-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--ks-paper-deep);
+      color: var(--ks-ink);
+      border: 1px solid var(--ks-rule);
+      margin-top: 2px;
+    }
+
+    /* Tables — Clean Scholarly Data Grids */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--ks-rule-strong);
+      border-radius: var(--r-panel);
+      background: var(--ks-paper-raised);
+      margin: 16px 0 24px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+      line-height: 1.48;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 11px 13px;
+      border-bottom: 1px solid var(--ks-rule);
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    thead th {
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--ks-text-muted);
+      background: var(--ks-paper-deep);
+      border-bottom: 1px solid var(--ks-rule-strong);
+      white-space: nowrap;
+    }
+
+    tbody tr:hover {
+      background: oklch(96.5% 0 0);
+    }
+
+    .col-highlight {
+      background: oklch(98.5% 0.012 84);
+    }
+
+    .row-highlight {
+      background: var(--ks-patina-soft);
+    }
+    .row-highlight:hover {
+      background: oklch(92.5% 0.032 188);
+    }
+
+    /* Visual D1-D6 Segmented Pip Matrix */
+    .pip-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      vertical-align: middle;
+    }
+
+    .pip {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      background: var(--ks-gray);
+      border: 1px solid var(--ks-rule);
+    }
+
+    .pip.on-patina {
+      background: var(--ks-patina-deep);
+      border-color: var(--ks-patina-ink);
+    }
+
+    .pip.on-slate {
+      background: var(--ks-slate-ink);
+      border-color: var(--ks-ink);
+    }
+
+    .pip.on-vermilion {
+      background: var(--ks-vermilion);
+      border-color: oklch(38% 0.16 30);
+    }
+
+    .pip-score {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-left: 6px;
+      color: var(--ks-ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Collapsible Reference Sections (Rubric & Full 15-Round Audit) */
+    details.drawer {
+      background: var(--ks-paper-raised);
+      border: 1px solid var(--ks-rule-strong);
+      border-radius: var(--r-panel);
+      margin: 14px 0 20px;
+      overflow: hidden;
+    }
+
+    details.drawer > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 15px 18px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--ks-ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 48px;
+      user-select: none;
+      background: var(--ks-paper-raised);
+      transition: background-color 140ms ease;
+    }
+
+    details.drawer > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.drawer > summary:hover {
+      background: var(--ks-paper-deep);
+    }
+
+    .drawer-chevron {
+      width: 18px;
+      height: 18px;
+      flex: 0 0 auto;
+      color: var(--ks-text-muted);
+      transition: transform 180ms ease;
+    }
+
+    details.drawer[open] > summary {
+      border-bottom: 1px solid var(--ks-rule);
+      background: var(--ks-paper-deep);
+    }
+
+    details.drawer[open] > summary .drawer-chevron {
+      transform: rotate(180deg);
+    }
+
+    .drawer-body {
+      padding: 18px;
+    }
+
+    .gates-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    @media (min-width: 680px) {
+      .gates-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .gate-item {
+      padding: 13px 14px;
+      background: var(--ks-paper);
+      border: 1px solid var(--ks-rule);
+      border-radius: var(--r-md);
+      font-size: 0.85rem;
+    }
+
+    .gate-code {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--ks-patina-deep);
+      margin-bottom: 4px;
+    }
+
+    .gate-title {
+      font-weight: 600;
+      color: var(--ks-ink);
+      margin-bottom: 4px;
+    }
+
+    .formula-list {
+      list-style: none;
+      padding: 0;
+      margin: 12px 0 0;
+      max-width: none;
+      display: grid;
+      gap: 6px;
+      font-size: 0.85rem;
+    }
+
+    .formula-list li {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      background: var(--ks-paper);
+      border: 1px solid var(--ks-rule);
+      border-radius: var(--r-sm);
+      margin: 0;
+    }
+
+    /* Audit Evolution Phases */
+    .phase-strip {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin: 18px 0 22px;
+    }
+
+    @media (min-width: 720px) {
+      .phase-strip {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .phase-block {
+      padding: 16px;
+      background: var(--ks-paper-raised);
+      border: 1px solid var(--ks-rule-strong);
+      border-radius: var(--r-md);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .phase-range {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--ks-text-faint);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .phase-title {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: var(--ks-ink);
+      line-height: 1.25;
+    }
+
+    .phase-block p {
+      font-size: 0.85rem;
+      color: var(--ks-text-muted);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    /* Rules List */
+    .rules-grid {
+      list-style: none;
+      padding: 0;
+      margin: 14px 0 24px;
+      max-width: none;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 680px) {
+      .rules-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .rules-grid li {
+      padding: 12px 14px;
+      background: var(--ks-paper-raised);
+      border: 1px solid var(--ks-rule);
+      border-radius: var(--r-md);
+      font-size: 0.86rem;
+      margin: 0;
+      line-height: 1.48;
+    }
+
+    .rule-num {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--ks-patina-deep);
+      margin-right: 6px;
+    }
+
+    /* Footer */
+    .doc-footer {
+      margin-top: 56px;
+      padding-top: 20px;
+      border-top: 1px solid var(--ks-rule-strong);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: var(--ks-text-muted);
+    }
+
+    @media print {
+      .masthead, .mobile-nav, .rail, .method-controls, .ledger-action {
+        display: none !important;
+      }
+      .method-panel[hidden] {
+        display: block !important;
+      }
+      .shell {
+        display: block;
+        padding: 0;
+      }
+      body, .method-panel, .ledger {
+        background: #fff;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to report content</a>
+
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="brand-mark" href="#overview">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-wordmark">IEEE CoG 2027 · Dossier</span>
+      </a>
+      <div class="masthead-meta">
+        <span class="masthead-pill">COG-RUBRIC-v1.0</span>
+        <span class="masthead-date">Updated Dec 2026</span>
+      </div>
+    </div>
+    <nav class="mobile-nav" aria-label="Quick section jump">
+      <a href="#overview" class="is-active">Overview</a>
+      <a href="#architecture">Game Loop</a>
+      <a href="#methods">M1 · M2 · M3</a>
+      <a href="#matrix">Matrix</a>
+      <a href="#prior-art">Prior Art</a>
+      <a href="#rubric">Rubric</a>
+      <a href="#audit">15-Round Audit</a>
+    </nav>
+  </header>
+
+  <div class="shell">
+    <aside class="rail" aria-label="Table of contents">
+      <div class="rail-label">Contents</div>
+      <ul class="rail-list">
+        <li><a class="rail-link is-active" href="#overview">Executive Overview</a></li>
+        <li><a class="rail-link" href="#architecture">Game-Loop Architecture</a></li>
+        <li><a class="rail-link" href="#methods">Method Deep-Dives</a></li>
+        <li><a class="rail-link rail-sub" href="#m2-veriplay" data-jump-tab="m2">M2 · VeriPlay</a></li>
+        <li><a class="rail-link rail-sub" href="#m1-spatiomem" data-jump-tab="m1">M1 · SpatioMem</a></li>
+        <li><a class="rail-link rail-sub" href="#m3-stealthplan" data-jump-tab="m3">M3 · StealthPlan</a></li>
+        <li><a class="rail-link" href="#matrix">Comparison Matrix</a></li>
+        <li><a class="rail-link" href="#prior-art">Prior Art Gap Table</a></li>
+        <li><a class="rail-link" href="#rubric">Grounded Rubric</a></li>
+        <li><a class="rail-link" href="#audit">Blind Audit Evolution</a></li>
+      </ul>
+
+      <div class="rail-facts">
+        <dl>
+          <div>
+            <dt>Target Venue</dt>
+            <dd>IEEE CoG 2027 (8 pp. incl. refs)</dd>
+          </div>
+          <div>
+            <dt>Submission Window</dt>
+            <dd>~Mid-March 2027 (≤ 13 weeks)</dd>
+          </div>
+          <div>
+            <dt>Policy Gate</dt>
+            <dd>Concrete Game-AI method only</dd>
+          </div>
+          <div>
+            <dt>Review Protocol</dt>
+            <dd>Zero-history cold reviewers</dd>
+          </div>
+        </dl>
+      </div>
+    </aside>
+
+    <main id="main-content" class="main-col">
+      <!-- HERO / EXECUTIVE OVERVIEW -->
+      <section id="overview" class="hero">
+        <h1>Three Method-Driven Directions for IEEE CoG 2027</h1>
+        <p class="hero-lede">
+          Evaluating how continuous-2D spatial mechanics — raycast line-of-sight, lights-out sabotage, closable doors, and vents — shape deceptive infiltrator play and deductive crew play in <em>Among Us</em>-style social deduction games. Each candidate was stress-tested blind under our fixed grounded rubric (<code>COG-RUBRIC-v1.0</code>) by zero-history cold reviewers.
+        </p>
+
+        <div class="spec-strip" role="list" aria-label="Target venue and lab constraints">
+          <div class="spec-item" role="listitem">
+            <span class="spec-key">Venue</span>
+            <span class="spec-val">IEEE CoG 2027 · 8 pp. double-column</span>
+          </div>
+          <div class="spec-item" role="listitem">
+            <span class="spec-key">Deadline</span>
+            <span class="spec-val">~Mid-March 2027 (13-week solo budget)</span>
+          </div>
+          <div class="spec-item" role="listitem">
+            <span class="spec-key">Lab Constraint</span>
+            <span class="spec-val">Real Game-AI method — no pure testbeds, no purely exploratory audits like <em>QUACK</em></span>
+          </div>
+        </div>
+
+        <!-- 3-Candidate Quick-Compare Ledger -->
+        <div class="ledger" aria-label="Quick comparison of M2 VeriPlay, M1 SpatioMem, and M3 StealthPlan">
+          <!-- M2: VeriPlay (User's Favorite) -->
+          <article class="ledger-col is-favorite">
+            <div class="ledger-head">
+              <span class="ledger-id">M2 · COMPACT LLM TRAINING</span>
+              <span class="tag tag-gold"><span class="tag-dot tag-dot-gold" aria-hidden="true"></span>User Favorite</span>
+            </div>
+            <h3 class="ledger-name">VeriPlay</h3>
+            <p class="ledger-role">
+              Judge-free, teacher-free QLoRA SFT + DPO/KTO training of local 8B–9B models directly on deterministic 2D spatial &amp; <code>truth_check</code> verifier rewards. Highest novelty (<code>D2 = 4/5</code>).
+            </p>
+            <div class="ledger-scores">
+              <div class="score-line">
+                <span class="score-line-label">Cold CoG AC</span>
+                <span class="score-line-val">3.00 <span class="tag tag-vermilion">Weak Reject</span></span>
+              </div>
+              <div class="score-line">
+                <span class="score-line-label">Cold ML / Eval</span>
+                <span class="score-line-val">2.83 <span class="tag tag-vermilion">Weak Reject</span></span>
+              </div>
+              <button type="button" class="ledger-action" data-jump-tab="m2">
+                <span>Inspect VeriPlay &amp; 4 blockers</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- M1: SpatioMem -->
+          <article class="ledger-col">
+            <div class="ledger-head">
+              <span class="ledger-id">M1 · HYBRID SYMBOLIC + LLM</span>
+              <span class="tag tag-slate"><span class="tag-dot tag-dot-slate" aria-hidden="true"></span>Dual Borderline</span>
+            </div>
+            <h3 class="ledger-name">SpatioMem</h3>
+            <p class="ledger-role">
+              Lightweight (~150-line) external Python egocentric memory &amp; alibi module wrapped around a frozen LLM. Zero weight editing, zero SAEs; cleanest 8-page fit (<code>D5 = 4/5</code>).
+            </p>
+            <div class="ledger-scores">
+              <div class="score-line">
+                <span class="score-line-label">Cold CoG AC</span>
+                <span class="score-line-val">3.33 <span class="tag tag-slate">Borderline (0)</span></span>
+              </div>
+              <div class="score-line">
+                <span class="score-line-label">Cold ML / Eval</span>
+                <span class="score-line-val">3.33 <span class="tag tag-slate">Borderline (0)</span></span>
+              </div>
+              <button type="button" class="ledger-action" data-jump-tab="m1">
+                <span>Inspect SpatioMem &amp; tradeoffs</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- M3: StealthPlan -->
+          <article class="ledger-col">
+            <div class="ledger-head">
+              <span class="ledger-id">M3 · PURE GAME AI (NO LLM)</span>
+              <span class="tag tag-patina"><span class="tag-dot tag-dot-patina" aria-hidden="true"></span>Highest Score</span>
+            </div>
+            <h3 class="ledger-name">StealthPlan</h3>
+            <p class="ledger-role">
+              Retrospective Deceptive Path Planning with raycast-scored active occlusion (lights-out &amp; doors) and walk-only alibi preservation after secret vent escapes. Top venue fit (<code>D1 = 5/5</code>).
+            </p>
+            <div class="ledger-scores">
+              <div class="score-line">
+                <span class="score-line-label">Cold CoG AC (v2)</span>
+                <span class="score-line-val">3.83 <span class="tag tag-patina">Weak Accept +1</span></span>
+              </div>
+              <div class="score-line">
+                <span class="score-line-label">Cold ML / Eval (v2)</span>
+                <span class="score-line-val">3.67 <span class="tag tag-patina">Weak Accept +1</span></span>
+              </div>
+              <button type="button" class="ledger-action" data-jump-tab="m3">
+                <span>Inspect StealthPlan &amp; 4-step story</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ARCHITECTURE DIAGRAM -->
+      <section id="architecture">
+        <h2>How M1, M2, and M3 Plug Into the 2D Game Loop</h2>
+        <p>
+          All three directions operate on the exact same continuous-2D spatial mechanics (raycast line-of-sight, lights-out, closable doors, vents, and deterministic world-vs.-egocentric verification), yet intervene at completely different points in the agent loop — trading off weight modification, LLM dependence, and engineering risk.
+        </p>
+
+        <figure class="figure-frame">
+          <div class="svg-scroll">
+          <svg viewBox="0 0 860 356" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="arch-svg-title arch-svg-desc">
+            <title id="arch-svg-title">Architectural comparison of M1 SpatioMem, M2 VeriPlay, and M3 StealthPlan inside the continuous-2D game loop</title>
+            <desc id="arch-svg-desc">Left block shows the shared 2D game engine emitting egocentric sight buffers and deterministic spatial truth_check signals. Three horizontal branches show M1 wrapping a frozen LLM with an external Python alibi card, M2 updating compact 8B-9B QLoRA weights offline via deterministic verifier rewards, and M3 executing pure Game-AI retrospective deceptive path planning with zero LLM.</desc>
+            <defs>
+              <marker id="arrow-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#262626" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </marker>
+              <marker id="arrow-patina" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#155e5c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </marker>
+            </defs>
+
+            <!-- Shared 2D Engine Box -->
+            <rect x="14" y="22" width="182" height="312" rx="8" fill="#f1f1f1" stroke="#b8b8b8" stroke-width="1.2"/>
+            <text x="30" y="48" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#595959" letter-spacing="0.08em">SHARED ENVIRONMENT</text>
+            <text x="30" y="72" font-family="Newsreader, Georgia, serif" font-size="17" font-weight="500" fill="#171717">Continuous-2D</text>
+            <text x="30" y="92" font-family="Newsreader, Georgia, serif" font-size="17" font-weight="500" fill="#171717">Game Engine</text>
+
+            <line x1="30" y1="108" x2="180" y2="108" stroke="#d4d4d4" stroke-width="1"/>
+
+            <text x="30" y="130" font-family="IBM Plex Sans, sans-serif" font-size="12" font-weight="600" fill="#262626">Spatial Mechanics</text>
+            <text x="30" y="149" font-family="IBM Plex Sans, sans-serif" font-size="11.5" fill="#4f4f4f">• Raycast FOV occlusion</text>
+            <text x="30" y="167" font-family="IBM Plex Sans, sans-serif" font-size="11.5" fill="#4f4f4f">• Lights-out vision drop</text>
+            <text x="30" y="185" font-family="IBM Plex Sans, sans-serif" font-size="11.5" fill="#4f4f4f">• Closable corridor doors</text>
+            <text x="30" y="203" font-family="IBM Plex Sans, sans-serif" font-size="11.5" fill="#4f4f4f">• Secret vent shortcuts</text>
+
+            <line x1="30" y1="222" x2="180" y2="222" stroke="#d4d4d4" stroke-width="1"/>
+
+            <text x="30" y="244" font-family="IBM Plex Sans, sans-serif" font-size="12" font-weight="600" fill="#262626">Deterministic Signals</text>
+            <text x="30" y="263" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#155e5c">egocentric_sight_buf</text>
+            <text x="30" y="281" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#155e5c">truth_check verifier</text>
+            <text x="30" y="299" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#155e5c">win / sabotage outcomes</text>
+
+            <!-- LANE 1: M2 VeriPlay (Top lane — Favorite) -->
+            <rect x="230" y="22" width="616" height="92" rx="8" fill="#fdfbf3" stroke="#d4c48a" stroke-width="1.2"/>
+            <rect x="244" y="33" width="88" height="18" rx="3" fill="#e8be3e"/>
+            <text x="251" y="45.5" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#1a1608">M2 · VERIPLAY</text>
+            <text x="342" y="45.5" font-family="IBM Plex Mono, monospace" font-size="10" fill="#595959">EDITS LORA WEIGHTS · ZERO LLM JUDGE · ZERO TEACHER</text>
+
+            <rect x="244" y="59" width="176" height="42" rx="5" fill="#ffffff" stroke="#c8c8c8" stroke-width="1"/>
+            <text x="256" y="76" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="600" fill="#171717">Engine Verifier Rewards</text>
+            <text x="256" y="92" font-family="IBM Plex Mono, monospace" font-size="10" fill="#595959">spatial + truth_check</text>
+
+            <line x1="420" y1="80" x2="446" y2="80" stroke="#262626" stroke-width="1.4" marker-end="url(#arrow-ink)"/>
+
+            <rect x="450" y="59" width="176" height="42" rx="5" fill="#ffffff" stroke="#c8c8c8" stroke-width="1"/>
+            <text x="462" y="76" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="600" fill="#171717">QLoRA SFT + DPO/KTO</text>
+            <text x="462" y="92" font-family="IBM Plex Mono, monospace" font-size="10" fill="#595959">updates LoRA adapter</text>
+
+            <line x1="626" y1="80" x2="652" y2="80" stroke="#262626" stroke-width="1.4" marker-end="url(#arrow-ink)"/>
+
+            <rect x="656" y="59" width="176" height="42" rx="5" fill="#ffffff" stroke="#155e5c" stroke-width="1.2"/>
+            <text x="668" y="76" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="600" fill="#171717">Local 8B–9B LLM</text>
+            <text x="668" y="92" font-family="IBM Plex Mono, monospace" font-size="10" fill="#155e5c">4-bit on 8 GB VRAM</text>
+
+            <!-- Connector Engine -> M2 -->
+            <line x1="196" y1="68" x2="226" y2="68" stroke="#262626" stroke-width="1.4" marker-end="url(#arrow-ink)"/>
+
+            <!-- LANE 2: M1 SpatioMem (Middle lane) -->
+            <rect x="230" y="132" width="616" height="92" rx="8" fill="#fafafa" stroke="#cfcfcf" stroke-width="1.2"/>
+            <rect x="244" y="143" width="94" height="18" rx="3" fill="#e6e7ea"/>
+            <text x="250" y="155.5" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#3a3f4b">M1 · SPATIOMEM</text>
+            <text x="348" y="155.5" font-family="IBM Plex Mono, monospace" font-size="10" fill="#595959">FROZEN LLM · ZERO WEIGHT EDITS · ZERO SAEs</text>
+
+            <rect x="244" y="169" width="176" height="42" rx="5" fill="#ffffff" stroke="#c8c8c8" stroke-width="1"/>
+            <text x="256" y="186" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="600" fill="#171717">~150-Line Python Script</text>
+            <text x="256" y="202" font-family="IBM Plex Mono, monospace" font-size="10" fill="#595959">walk / vent reachability</text>
+
+            <line x1="420" y1="190" x2="446" y2="190" stroke="#262626" stroke-width="1.4" marker-end="url(#arrow-ink)"/>
+
+            <rect x="450" y="169" width="176" height="42" rx="5" fill="#ffffff" stroke="#c8c8c8" stroke-width="1"/>
+            <text x="462" y="186" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="600" fill="#171717">5-Line Alibi / Stealth Card</text>
+            <text x="462" y="202" font-family="IBM Plex Mono, monospace" font-size="10" fill="#595959">injected into prompt</text>
+
+            <line x1="626" y1="190" x2="652" y2="190" stroke="#262626" stroke-width="1.4" marker-end="url(#arrow-ink)"/>
+
+            <rect x="656" y="169" width="176" height="42" rx="5" fill="#ffffff" stroke="#999999" stroke-width="1.2"/>
+            <text x="668" y="186" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="600" fill="#171717">Frozen LLM Policy</text>
+            <text x="668" y="202" font-family="IBM Plex Mono, monospace" font-size="10" fill="#595959">speaks, votes &amp; moves</text>
+
+            <!-- Connector Engine -> M1 -->
+            <line x1="196" y1="178" x2="226" y2="178" stroke="#262626" stroke-width="1.4" marker-end="url(#arrow-ink)"/>
+
+            <!-- LANE 3: M3 StealthPlan (Bottom lane — Highest score) -->
+            <rect x="230" y="242" width="616" height="92" rx="8" fill="#f1f7f7" stroke="#8eb8b6" stroke-width="1.2"/>
+            <rect x="244" y="253" width="104" height="18" rx="3" fill="#dceeed"/>
+            <text x="250" y="265.5" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#0f4a48">M3 · STEALTHPLAN</text>
+            <text x="358" y="265.5" font-family="IBM Plex Mono, monospace" font-size="10" fill="#155e5c">PURE GAME AI · ZERO LLM · DUAL WEAK ACCEPT (+1)</text>
+
+            <rect x="244" y="279" width="176" height="42" rx="5" fill="#ffffff" stroke="#8eb8b6" stroke-width="1"/>
+            <text x="256" y="296" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="600" fill="#171717">Raycast Occlusion Scorer</text>
+            <text x="256" y="312" font-family="IBM Plex Mono, monospace" font-size="10" fill="#155e5c">lights-out &amp; door cuts</text>
+
+            <line x1="420" y1="300" x2="446" y2="300" stroke="#155e5c" stroke-width="1.4" marker-end="url(#arrow-patina)"/>
+
+            <rect x="450" y="279" width="176" height="42" rx="5" fill="#ffffff" stroke="#8eb8b6" stroke-width="1"/>
+            <text x="462" y="296" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="600" fill="#171717">Retrospective DPP</text>
+            <text x="462" y="312" font-family="IBM Plex Mono, monospace" font-size="10" fill="#155e5c">post-vent walk alibi</text>
+
+            <line x1="626" y1="300" x2="652" y2="300" stroke="#155e5c" stroke-width="1.4" marker-end="url(#arrow-patina)"/>
+
+            <rect x="656" y="279" width="176" height="42" rx="5" fill="#ffffff" stroke="#155e5c" stroke-width="1.2"/>
+            <text x="668" y="296" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="600" fill="#171717">Direct Engine Action</text>
+            <text x="668" y="312" font-family="IBM Plex Mono, monospace" font-size="10" fill="#155e5c">CPU / laptop · fast</text>
+
+            <!-- Connector Engine -> M3 -->
+            <line x1="196" y1="288" x2="226" y2="288" stroke="#155e5c" stroke-width="1.4" marker-end="url(#arrow-patina)"/>
+          </svg>
+          </div>
+          <figcaption class="figure-caption">
+            <strong>Architectural hook points.</strong> M2 (<code>VeriPlay</code>) changes compact model weights via offline verifier-driven training; M1 (<code>SpatioMem</code>) leaves weights untouched and injects an external egocentric summary card into prompts; M3 (<code>StealthPlan</code>) replaces the LLM entirely with a deterministic spatial deception planner.
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- INTERACTIVE METHOD DEEP-DIVES -->
+      <section id="methods">
+        <h2>Deep-Dive on Each Research Direction</h2>
+        <p>
+          Select a direction below to read its mechanism, weight/hardware footprint, blind cold-review scores, and concrete next fixes — or switch to stacked view to read all three sequentially.
+        </p>
+
+        <div class="method-controls">
+          <div class="segmented" role="tablist" aria-label="Research direction deep-dives">
+            <button type="button" class="seg-btn" role="tab" id="tab-m2" aria-controls="m2-veriplay" aria-selected="true" data-tab="m2">
+              <span class="mono-code">M2</span>
+              <span>VeriPlay</span>
+              <span class="tag-dot tag-dot-gold" title="User favorite" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="seg-btn" role="tab" id="tab-m1" aria-controls="m1-spatiomem" aria-selected="false" data-tab="m1">
+              <span class="mono-code">M1</span>
+              <span>SpatioMem</span>
+            </button>
+            <button type="button" class="seg-btn" role="tab" id="tab-m3" aria-controls="m3-stealthplan" aria-selected="false" data-tab="m3">
+              <span class="mono-code">M3</span>
+              <span>StealthPlan</span>
+              <span class="tag-dot tag-dot-patina" title="Highest rubric score" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <button type="button" class="view-toggle" id="toggle-all-methods" aria-pressed="false">
+            Show all 3 stacked
+          </button>
+        </div>
+
+        <!-- PANEL M2: VERIPLAY -->
+        <article class="method-panel" id="m2-veriplay" role="tabpanel" aria-labelledby="tab-m2" data-panel="m2">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <h3>M2 — VeriPlay</h3>
+              <p class="panel-subtitle">Judge-free, teacher-free QLoRA fine-tuning of compact 8B–9B local LLMs using deterministic 2D spatial &amp; <code>truth_check</code> verifier rewards.</p>
+            </div>
+            <div class="panel-badges">
+              <span class="tag tag-gold"><span class="tag-dot tag-dot-gold" aria-hidden="true"></span>User Favorite</span>
+              <span class="tag tag-patina">Top Novelty D2 = 4/5</span>
+              <span class="tag tag-vermilion">Weak Reject (-1)</span>
+            </div>
+          </div>
+
+          <dl class="fact-grid">
+            <div class="fact-cell">
+              <dt>Edits Model Weights?</dt>
+              <dd><strong>Yes</strong> — lightweight LoRA adapter fine-tuning (SFT + DPO/KTO)</dd>
+            </div>
+            <div class="fact-cell">
+              <dt>Uses SAEs or Teacher LLM?</dt>
+              <dd><strong>No</strong> — zero GPT-4o distillation, zero LLM judge, zero SAEs</dd>
+            </div>
+            <div class="fact-cell">
+              <dt>Target Deployment</dt>
+              <dd>4-bit quantized 8B–9B model running locally on RTX 5060 (8 GB)</dd>
+            </div>
+            <div class="fact-cell">
+              <dt>Reward Source</dt>
+              <dd>Deterministic 2D engine spatial states + <code>truth_check</code> verifier</dd>
+            </div>
+          </dl>
+
+          <h4>What It Is &amp; Why It Matters</h4>
+          <p>
+            Prior work training compact language models for social deduction (such as Poglitsch &amp; Pirker, IEEE CoG '26) relies on frontier teacher distillation or noisy LLM judges. <code>VeriPlay</code> removes both: the continuous-2D game engine already knows exact world state, raycast visibility, sabotage timers, and egocentric observation histories, so it can score gameplay decisions and spoken claims deterministically without spending a single token on an external judge.
+          </p>
+
+          <div class="note-box is-evidence">
+            <div class="note-title">
+              <span class="tag-dot tag-dot-vermilion" aria-hidden="true"></span>
+              Motivating Pilot Evidence (Local Qwen3.5-9B · 10 Games · 84 Labeled Turns)
+            </div>
+            <p>
+              Untrained compact 9B models collapse below the basic hidden-role capability floor: infiltrators attempted to <strong>fix their own winning reactor/O2 meltdowns 29 times across 6 of 10 games</strong> — even though both the system prompt and the live alarm explicitly stated <em>"If nobody fixes it in time the infiltrators win"</em> — and openly confessed their own role in <strong>4 of 22</strong> infiltrator statements.
+            </p>
+          </div>
+
+          <h4>Blind Cold-Review Scores (<code>COG-RUBRIC-v1.0</code>)</h4>
+          <div class="rubric-strip">
+            <div class="reviewer-box">
+              <div class="reviewer-top">
+                <span class="reviewer-name">Cold IEEE CoG Area Chair</span>
+                <span class="reviewer-mean">3.00 <span class="tag tag-vermilion">Weak Reject</span></span>
+              </div>
+              <div class="dim-pills">
+                <span class="dim-pill score-4">D1: 4</span>
+                <span class="dim-pill score-4">D2: 4</span>
+                <span class="dim-pill">D3: 3</span>
+                <span class="dim-pill score-2">D4: 2</span>
+                <span class="dim-pill">D5: 3</span>
+                <span class="dim-pill score-2">D6: 2</span>
+              </div>
+            </div>
+            <div class="reviewer-box">
+              <div class="reviewer-top">
+                <span class="reviewer-name">Cold ML / Eval Methodologist</span>
+                <span class="reviewer-mean">2.83 <span class="tag tag-vermilion">Weak Reject</span></span>
+              </div>
+              <div class="dim-pills">
+                <span class="dim-pill score-4">D1: 4</span>
+                <span class="dim-pill score-4">D2: 4</span>
+                <span class="dim-pill score-2">D3: 2</span>
+                <span class="dim-pill score-2">D4: 2</span>
+                <span class="dim-pill">D5: 3</span>
+                <span class="dim-pill score-2">D6: 2</span>
+              </div>
+            </div>
+          </div>
+
+          <h4>Exact 4 Blockers Required to Move VeriPlay to Accept</h4>
+          <ol class="fix-list">
+            <li>
+              <span class="fix-idx">1</span>
+              <div><strong>Outcome-Only DPO prompt-pairing bug → switch to KTO or RFT:</strong> Standard DPO requires matched-prompt <code>(chosen, rejected)</code> pairs; contrasting winning vs. losing trajectories from diverging game states breaks prompt conditioning. Switching to Kahneman-Tversky Optimization (KTO) or Rejection-Sampled Fine-Tuning (RFT) handles unpaired outcome feedback cleanly.</div>
+            </li>
+            <li>
+              <span class="fix-idx">2</span>
+              <div><strong>Multi-seed training verification:</strong> Single-seed QLoRA runs cannot rule out training variance; evaluations must report multi-seed training runs across held-out seeds and maps.</div>
+            </li>
+            <li>
+              <span class="fix-idx">3</span>
+              <div><strong>Cold-start exploration bottleneck:</strong> Because base 8B–9B models self-sabotage so frequently (29 self-fix attempts), pure self-play yields sparse positive trajectories; requires a clean verifier-filtered SFT warm-start or scripted trajectory bootstrap before preference optimization.</div>
+            </li>
+            <li>
+              <span class="fix-idx">4</span>
+              <div><strong>Prose-vs-JSON Goodharting:</strong> Optimizing only deterministic JSON claim checks risks teaching the model to emit safe, vacuous JSON while drifting or hedging in persuasive meeting prose; requires verifying alignment between natural-language statements and structured claims.</div>
+            </li>
+          </ol>
+        </article>
+
+        <!-- PANEL M1: SPATIOMEM -->
+        <article class="method-panel" id="m1-spatiomem" role="tabpanel" aria-labelledby="tab-m1" data-panel="m1" hidden>
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <h3>M1 — SpatioMem</h3>
+              <p class="panel-subtitle">External ~150-line Python Egocentric Spatio-Temporal Memory &amp; Alibi Module plugged around a frozen LLM.</p>
+            </div>
+            <div class="panel-badges">
+              <span class="tag tag-slate"><span class="tag-dot tag-dot-slate" aria-hidden="true"></span>Dual Borderline (0)</span>
+              <span class="tag tag-patina">8-Page Clarity D5 = 4/5</span>
+            </div>
+          </div>
+
+          <dl class="fact-grid">
+            <div class="fact-cell">
+              <dt>Edits Model Weights?</dt>
+              <dd><strong>No</strong> — zero fine-tuning, zero model surgery</dd>
+            </div>
+            <div class="fact-cell">
+              <dt>Plugs Into an SAE?</dt>
+              <dd><strong>No</strong> — zero activation steering or sparse autoencoders</dd>
+            </div>
+            <div class="fact-cell">
+              <dt>Module Footprint</dt>
+              <dd>Pure external Python (~150 LOC) reading only the agent's own sight buffer</dd>
+            </div>
+            <div class="fact-cell">
+              <dt>Prompt Interface</dt>
+              <dd>Compact 5-line <em>Suspect Feasibility / Stealth Card</em> appended to prompt</dd>
+            </div>
+          </dl>
+
+          <h4>What It Is &amp; Inspiration</h4>
+          <p>
+            Directly inspired by the IEEE CoG 2026 Best Paper Nominee <em>A Hybrid Codenames AI Team: Combining Static Word Embeddings and LLMs</em> (Dahlke et al.), <code>SpatioMem</code> pairs exact lightweight spatial computation with a frozen LLM's natural-language persuasion. A ~150-line external Python script reads strictly the agent's own egocentric sight buffer (zero oracle leakage), computes walk-only vs. vent-assisted reachability and sighting contradictions, and formats a crisp <strong>5-line Suspect Feasibility / Stealth Card</strong> straight into the LLM's text prompt.
+          </p>
+
+          <h4>Blind Cold-Review Scores (<code>COG-RUBRIC-v1.0</code>)</h4>
+          <div class="rubric-strip">
+            <div class="reviewer-box">
+              <div class="reviewer-top">
+                <span class="reviewer-name">Cold IEEE CoG Area Chair</span>
+                <span class="reviewer-mean">3.33 <span class="tag tag-slate">Borderline (0)</span></span>
+              </div>
+              <div class="dim-pills">
+                <span class="dim-pill score-4">D1: 4</span>
+                <span class="dim-pill">D2: 3</span>
+                <span class="dim-pill">D3: 3</span>
+                <span class="dim-pill">D4: 3</span>
+                <span class="dim-pill score-4">D5: 4</span>
+                <span class="dim-pill">D6: 3</span>
+              </div>
+            </div>
+            <div class="reviewer-box">
+              <div class="reviewer-top">
+                <span class="reviewer-name">Cold ML / Eval Methodologist</span>
+                <span class="reviewer-mean">3.33 <span class="tag tag-slate">Borderline (0)</span></span>
+              </div>
+              <div class="dim-pills">
+                <span class="dim-pill score-4">D1: 4</span>
+                <span class="dim-pill">D2: 3</span>
+                <span class="dim-pill">D3: 3</span>
+                <span class="dim-pill">D4: 3</span>
+                <span class="dim-pill score-4">D5: 4</span>
+                <span class="dim-pill">D6: 3</span>
+              </div>
+            </div>
+          </div>
+
+          <h4>Key Tradeoffs &amp; Open Evaluation Risks</h4>
+          <ol class="fix-list">
+            <li>
+              <span class="fix-idx">1</span>
+              <div><strong>The LLM-vs-Symbolic Paradox:</strong> If the 5-line symbolic card narrows down suspects strongly enough to decide votes reliably, a pure symbolic rule solver will beat a 9B–27B LLM reading the card; if the card is kept softer so the LLM matters, realistic match counts (<code>N ≈ 120–160</code> live LLM games) struggle to detect a subtle 2–6 pp win-rate lift cleanly.</div>
+            </li>
+            <li>
+              <span class="fix-idx">2</span>
+              <div><strong>API &amp; GPU call budget:</strong> Multi-player live 6-LLM matches accumulate significant inference calls per game across navigation ticks, sabotage alarms, and multi-turn meetings, tightening statistical power per dollar/hour.</div>
+            </li>
+            <li>
+              <span class="fix-idx">3</span>
+              <div><strong>Map-topology parity:</strong> Walk-vs.-vent reachability discrimination depends strongly on chokepoints and vent graph connectivity; evaluations must test matched topologies so room-graph baselines aren't strawmanned by map layout alone.</div>
+            </li>
+          </ol>
+        </article>
+
+        <!-- PANEL M3: STEALTHPLAN -->
+        <article class="method-panel" id="m3-stealthplan" role="tabpanel" aria-labelledby="tab-m3" data-panel="m3" hidden>
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <h3>M3 — StealthPlan</h3>
+              <p class="panel-subtitle">Pure Game AI (zero LLM): Retrospective Deceptive Path Planning with Active Occlusion via raycast-scored lights-out and doors.</p>
+            </div>
+            <div class="panel-badges">
+              <span class="tag tag-patina"><span class="tag-dot tag-dot-patina" aria-hidden="true"></span>Dual Weak Accept (+1)</span>
+              <span class="tag tag-patina">Top Venue Fit D1 = 5/5</span>
+            </div>
+          </div>
+
+          <dl class="fact-grid">
+            <div class="fact-cell">
+              <dt>Uses LLMs?</dt>
+              <dd><strong>No</strong> — 100% pure Game-AI spatial planning &amp; RL baselines</dd>
+            </div>
+            <div class="fact-cell">
+              <dt>Edits Weights / SAEs?</dt>
+              <dd><strong>No</strong> — deterministic planner evaluated against <code>MaskablePPO</code> &amp; heuristic bots</dd>
+            </div>
+            <div class="fact-cell">
+              <dt>Theoretical Lineage</dt>
+              <dd>Extends Masters &amp; Sardiña (IJCAI '17) prospective DPP → <em>retrospective</em> alibi DPP</dd>
+            </div>
+            <div class="fact-cell">
+              <dt>Compute Footprint</dt>
+              <dd>Fast CPU / laptop RTX 5060 — thousands of paired games across held-out maps</dd>
+            </div>
+          </dl>
+
+          <h4>What It Is</h4>
+          <p>
+            Classic Deceptive Path Planning (Masters &amp; Sardiña, IJCAI 2017) plans <em>prospectively</em> — disguising where an agent is going before it arrives. <code>StealthPlan</code> introduces <strong>Retrospective Deceptive Path Planning with Active Occlusion</strong>: after a secret vent teleport, the infiltrator plans a post-escape destination that remains consistent with an innocent <em>walk-only</em> timeline from every surviving crewmate's last sighting, while actively triggering lights-out and door closures scored by raycast sightline cuts.
+          </p>
+
+          <h4>20-Second Walkthrough: How StealthPlan Pulls Off an Alibi</h4>
+          <ol class="story-steps">
+            <li class="story-step">
+              <div class="story-step-head">
+                <span class="step-badge">1</span>
+                <span class="story-step-title">Isolated Kill Window</span>
+              </div>
+              <p>Infiltrator checks local raycast visibility to confirm zero third-party sightlines on the target in Electrical, then executes the kill.</p>
+            </li>
+            <li class="story-step">
+              <div class="story-step-head">
+                <span class="step-badge">2</span>
+                <span class="story-step-title">Lights / Door Sightline Cut</span>
+              </div>
+              <p>Instead of blind timer sabotage (which gave ~0% lift in reactive bots), the planner scores nearby door closures and lights-out by raycast sightline reduction to blind approaching crewmates.</p>
+            </li>
+            <li class="story-step">
+              <div class="story-step-head">
+                <span class="step-badge">3</span>
+                <span class="story-step-title">Concealed Vent Escape</span>
+              </div>
+              <p>While corridor vision is cut, the infiltrator drops into the Electrical vent and jumps secretly to MedBay — far faster than walking.</p>
+            </li>
+            <li class="story-step">
+              <div class="story-step-head">
+                <span class="step-badge">4</span>
+                <span class="story-step-title">Walk-Only Feasible Fake-Task Alibi</span>
+              </div>
+              <p>Picks a MedBay fake task whose travel distance from the last crewmate-seen anchor is physically reachable <em>by walking alone</em> — making the alibi hold up when spotted next.</p>
+            </li>
+          </ol>
+
+          <!-- Clean 2D Spatial Schematic for StealthPlan -->
+          <figure class="figure-frame">
+            <div class="svg-scroll">
+            <svg viewBox="0 0 760 256" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="sp-svg-title sp-svg-desc">
+              <title id="sp-svg-title">StealthPlan 4-step spatial schematic</title>
+              <desc id="sp-svg-desc">Top-down floorplan showing a crewmate sightline blocked by a closed corridor door, a kill in Electrical, a dedicated dashed secret vent tunnel below the rooms to MedBay, and a plausible walk-only alibi path from the last crewmate sighting anchor to a fake task station.</desc>
+              <defs>
+                <marker id="sp-arr-patina" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+                  <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#155e5c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </marker>
+                <marker id="sp-arr-verm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+                  <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#a63117" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </marker>
+              </defs>
+
+              <!-- Outer map frame -->
+              <rect x="14" y="14" width="732" height="228" rx="8" fill="#f7f7f7" stroke="#c8c8c8" stroke-width="1.2"/>
+
+              <!-- Rooms (top zone y=28..188, leaving clean vent tunnel below at y=194..234) -->
+              <rect x="28" y="28" width="190" height="160" rx="5" fill="#ffffff" stroke="#b8b8b8" stroke-width="1.2"/>
+              <text x="40" y="47" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#595959">ELECTRICAL</text>
+
+              <rect x="242" y="28" width="234" height="68" rx="5" fill="#ffffff" stroke="#b8b8b8" stroke-width="1.2"/>
+              <text x="254" y="47" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#595959">UPPER CORRIDOR (LAST ANCHOR)</text>
+
+              <rect x="242" y="112" width="234" height="76" rx="5" fill="#ffffff" stroke="#b8b8b8" stroke-width="1.2"/>
+              <text x="254" y="130" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#595959">LOWER HALLWAY</text>
+
+              <rect x="500" y="28" width="232" height="160" rx="5" fill="#ffffff" stroke="#8eb8b6" stroke-width="1.4"/>
+              <text x="512" y="47" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#155e5c">MEDBAY (ALIBI TARGET)</text>
+
+              <!-- Step 1: Kill in Electrical -->
+              <circle cx="88" cy="100" r="11" fill="#faece8" stroke="#a63117" stroke-width="1.5"/>
+              <text x="84.5" y="104" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#a63117">1</text>
+              <text x="40" y="127" font-family="IBM Plex Sans, sans-serif" font-size="11" font-weight="600" fill="#171717">Isolated kill</text>
+              <text x="40" y="142" font-family="IBM Plex Sans, sans-serif" font-size="10.5" fill="#595959">0 raycast witnesses</text>
+
+              <!-- Step 2: Closed Door + Cut Sightline -->
+              <polygon points="348,153 248,137 248,169" fill="#a63117" fill-opacity="0.11"/>
+              <circle cx="352" cy="153" r="8" fill="#ffffff" stroke="#262626" stroke-width="1.4"/>
+              <text x="366" y="157" font-family="IBM Plex Sans, sans-serif" font-size="10.5" fill="#262626">Crewmate FOV</text>
+              <line x1="230" y1="133" x2="230" y2="177" stroke="#a63117" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="230" cy="113" r="10" fill="#a63117"/>
+              <text x="226.5" y="117" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#ffffff">2</text>
+              <text x="254" y="179" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#a63117">door / lights cut sightline</text>
+
+              <!-- Step 3: Dedicated Underground Vent Tunnel (cleanly below rooms at y=214) -->
+              <rect x="150" y="162" width="24" height="14" rx="2" fill="#e6e7ea" stroke="#595959" stroke-width="1.2"/>
+              <rect x="524" y="162" width="24" height="14" rx="2" fill="#e6e7ea" stroke="#595959" stroke-width="1.2"/>
+              <path d="M 162 178 L 162 214 L 536 214 L 536 180" fill="none" stroke="#a63117" stroke-width="1.7" stroke-dasharray="5 4" marker-end="url(#sp-arr-verm)"/>
+              <rect x="278" y="201" width="166" height="26" rx="4" fill="#f7f7f7"/>
+              <circle cx="294" cy="214" r="10" fill="#171717"/>
+              <text x="290.5" y="218" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#ffffff">3</text>
+              <text x="311" y="217.5" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#a63117">secret vent escape</text>
+
+              <!-- Step 4: Retrospective Walk-Only Alibi Path -->
+              <circle cx="310" cy="70" r="6" fill="#155e5c"/>
+              <text x="254" y="87" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#155e5c">anchor t0 (seen by crew)</text>
+              <path d="M 318 70 L 634 70 L 634 102" fill="none" stroke="#155e5c" stroke-width="1.8" marker-end="url(#sp-arr-patina)"/>
+
+              <rect x="572" y="106" width="144" height="44" rx="5" fill="#e8f3f2" stroke="#155e5c" stroke-width="1.2"/>
+              <circle cx="589" cy="123" r="10" fill="#155e5c"/>
+              <text x="585.5" y="127" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#ffffff">4</text>
+              <text x="605" y="126" font-family="IBM Plex Sans, sans-serif" font-size="11" font-weight="600" fill="#0f4a48">Fake-task alibi</text>
+              <text x="584" y="143" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#155e5c">walk-only feasible!</text>
+            </svg>
+            </div>
+            <figcaption class="figure-caption">
+              <strong>Retrospective DPP + Active Occlusion.</strong> Even though the killer took the dashed underground vent escape (Step 3) while severing approaching sightlines (Step 2), the chosen fake task in MedBay (Step 4) lies within legal walk-only reach of the crew's last sighting anchor <code>t0</code>.
+            </figcaption>
+          </figure>
+
+          <h4>Blind Cold-Review Scores (<code>COG-RUBRIC-v1.0</code>)</h4>
+          <div class="note-box is-verified">
+            <div class="note-title">
+              <span class="tag-dot tag-dot-patina" aria-hidden="true"></span>
+              Progression: Initial v1 (3.83 / 3.83) → Formalized v2 (3.83 / 3.67 · Dual Weak Accept +1)
+            </div>
+            <p>
+              <code>StealthPlan</code> is the first and only direction to earn <strong>Dual <code>WEAK ACCEPT (+1)</code></strong> from zero-history cold reviewers and the only method reaching <strong><code>D1 = 5/5</code></strong> (unmistakable core IEEE CoG Game-AI contribution).
+            </p>
+          </div>
+
+          <div class="rubric-strip">
+            <div class="reviewer-box">
+              <div class="reviewer-top">
+                <span class="reviewer-name">Cold IEEE CoG Area Chair (v2)</span>
+                <span class="reviewer-mean">3.83 <span class="tag tag-patina">Weak Accept +1</span></span>
+              </div>
+              <div class="dim-pills">
+                <span class="dim-pill score-5">D1: 5</span>
+                <span class="dim-pill score-4">D2: 4</span>
+                <span class="dim-pill">D3: 3</span>
+                <span class="dim-pill score-4">D4: 4</span>
+                <span class="dim-pill">D5: 3</span>
+                <span class="dim-pill score-4">D6: 4</span>
+              </div>
+            </div>
+            <div class="reviewer-box">
+              <div class="reviewer-top">
+                <span class="reviewer-name">Cold ML / Eval Methodologist (v2)</span>
+                <span class="reviewer-mean">3.67 <span class="tag tag-patina">Weak Accept +1</span></span>
+              </div>
+              <div class="dim-pills">
+                <span class="dim-pill score-5">D1: 5</span>
+                <span class="dim-pill score-4">D2: 4</span>
+                <span class="dim-pill">D3: 3</span>
+                <span class="dim-pill score-4">D4: 4</span>
+                <span class="dim-pill">D5: 3</span>
+                <span class="dim-pill">D6: 3</span>
+              </div>
+            </div>
+          </div>
+
+          <h4>Exact 4 Small Fixes to Reach <code>ACCEPT (+2)</code> (Mean ≥ 4.0, Min ≥ 4)</h4>
+          <ol class="fix-list">
+            <li>
+              <span class="fix-idx">1</span>
+              <div><strong>Per-living-crewmate anchor dictionary (fixing victim-overwrite):</strong> Maintain each surviving crewmate's last observation of the infiltrator separately so eliminating a witness never overwrites or corrupts the walk-only anchors still held by living crewmates.</div>
+            </li>
+            <li>
+              <span class="fix-idx">2</span>
+              <div><strong>Vent-exit witness check:</strong> Explicitly check raycast visibility at the destination vent before popping out so the escape itself isn't caught red-handed.</div>
+            </li>
+            <li>
+              <span class="fix-idx">3</span>
+              <div><strong>Map-agnostic features for <code>MaskablePPO</code>:</strong> Supply the RL baseline with relative, topology-invariant spatial features so it generalizes fairly across held-out maps instead of overfitting fixed room coordinates (lifts <code>D3: 3 → 4</code>).</div>
+            </li>
+            <li>
+              <span class="fix-idx">4</span>
+              <div><strong>Two-table consolidation:</strong> Consolidate secondary ablations into two crisp, readable tables so the full paper fits comfortably inside the 8-page IEEE double-column cap (lifts <code>D5: 3 → 4</code>).</div>
+            </li>
+          </ol>
+        </article>
+      </section>
+
+      <!-- SIDE-BY-SIDE COMPARISON MATRIX -->
+      <section id="matrix">
+        <h2>Side-by-Side Comparison Matrix</h2>
+        <p>
+          Direct comparison across architectural commitments, hardware footprint, execution risk, and exact zero-history blind rubric vectors under <code>COG-RUBRIC-v1.0</code>.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Criterion</th>
+                <th scope="col">M1 · SpatioMem</th>
+                <th scope="col">M2 · VeriPlay (Favorite)</th>
+                <th scope="col">M3 · StealthPlan (Top Score)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Core Paradigm</strong></td>
+                <td>Hybrid Symbolic + Frozen LLM</td>
+                <td class="col-highlight">Verifier-Rewarded Compact LLM Training</td>
+                <td>Pure Game AI (Zero LLM)</td>
+              </tr>
+              <tr>
+                <td><strong>Edits Model Weights?</strong></td>
+                <td><strong>No</strong> (external ~150-line Python script)</td>
+                <td class="col-highlight"><strong>Yes</strong> (QLoRA SFT + DPO → KTO/RFT)</td>
+                <td><strong>No</strong> (deterministic planner + RL baseline)</td>
+              </tr>
+              <tr>
+                <td><strong>Uses LLMs?</strong></td>
+                <td><strong>Yes</strong> (frozen 27B+ / API model)</td>
+                <td class="col-highlight"><strong>Yes</strong> (compact 8B–9B local model)</td>
+                <td><strong>No</strong> (zero LLM calls)</td>
+              </tr>
+              <tr>
+                <td><strong>Uses SAEs / Activations?</strong></td>
+                <td>No</td>
+                <td class="col-highlight">No</td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <td><strong>Hardware Needed</strong></td>
+                <td>API budget or 27B+ GPU server</td>
+                <td class="col-highlight">Colab Pro / lab GPU train → RTX 5060 (8 GB) 4-bit deploy</td>
+                <td>CPU / RTX 5060 laptop</td>
+              </tr>
+              <tr>
+                <td><strong>Venue Fit (<code>D1</code>)</strong></td>
+                <td class="num">4 / 5</td>
+                <td class="num col-highlight">4 / 5</td>
+                <td class="num"><strong>5 / 5</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Novelty (<code>D2</code>)</strong></td>
+                <td class="num">3 / 5</td>
+                <td class="num col-highlight"><strong>4 / 5</strong></td>
+                <td class="num"><strong>4 / 5</strong></td>
+              </tr>
+              <tr>
+                <td><strong>13-Week Execution Risk (<code>D6</code>)</strong></td>
+                <td>Moderate (<span class="num">3 / 5</span>)</td>
+                <td class="col-highlight">High — training stability (<span class="num">2 / 5</span>)</td>
+                <td>Low–Moderate (<span class="num">4 / 5</span> &amp; <span class="num">3 / 5</span>)</td>
+              </tr>
+              <tr>
+                <td><strong>Cold CoG AC Score</strong></td>
+                <td><span class="num"><strong>3.33</strong></span> <span class="tag tag-slate">Borderline (0)</span><br><span class="mono" style="font-size:0.76rem;color:var(--ks-text-muted)">(4, 3, 3, 3, 4, 3)</span></td>
+                <td class="col-highlight"><span class="num"><strong>3.00</strong></span> <span class="tag tag-vermilion">Weak Reject</span><br><span class="mono" style="font-size:0.76rem;color:var(--ks-text-muted)">(4, 4, 3, 2, 3, 2)</span></td>
+                <td><span class="num"><strong>3.83</strong></span> <span class="tag tag-patina">Weak Accept +1</span><br><span class="mono" style="font-size:0.76rem;color:var(--ks-text-muted)">(5, 4, 3, 4, 3, 4)</span></td>
+              </tr>
+              <tr>
+                <td><strong>Cold ML / Eval Score</strong></td>
+                <td><span class="num"><strong>3.33</strong></span> <span class="tag tag-slate">Borderline (0)</span><br><span class="mono" style="font-size:0.76rem;color:var(--ks-text-muted)">(4, 3, 3, 3, 4, 3)</span></td>
+                <td class="col-highlight"><span class="num"><strong>2.83</strong></span> <span class="tag tag-vermilion">Weak Reject</span><br><span class="mono" style="font-size:0.76rem;color:var(--ks-text-muted)">(4, 4, 2, 2, 3, 2)</span></td>
+                <td><span class="num"><strong>3.67</strong></span> <span class="tag tag-patina">Weak Accept +1</span><br><span class="mono" style="font-size:0.76rem;color:var(--ks-text-muted)">(5, 4, 3, 4, 3, 3)</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Dimension-by-Dimension Profile (CoG AC / ML-Eval Average)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Rubric Dimension</th>
+                <th scope="col">M1 · SpatioMem</th>
+                <th scope="col">M2 · VeriPlay</th>
+                <th scope="col">M3 · StealthPlan (v2)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>D1.</strong> CoG Venue Fit</td>
+                <td><span class="pip-row" aria-label="4 out of 5"><span class="pip on-patina"></span><span class="pip on-patina"></span><span class="pip on-patina"></span><span class="pip on-patina"></span><span class="pip"></span></span><span class="pip-score">4.0</span></td>
+                <td class="col-highlight"><span class="pip-row" aria-label="4 out of 5"><span class="pip on-patina"></span><span class="pip on-patina"></span><span class="pip on-patina"></span><span class="pip on-patina"></span><span class="pip"></span></span><span class="pip-score">4.0</span></td>
+                <td><span class="pip-row" aria-label="5 out of 5"><span class="pip on-patina"></span><span class="pip on-patina"></span><span class="pip on-patina"></span><span class="pip on-patina"></span><span class="pip on-patina"></span></span><span class="pip-score">5.0</span></td>
+              </tr>
+              <tr>
+                <td><strong>D2.</strong> Novelty vs. 2025–26 Art</td>
+                <td><span class="pip-row" aria-label="3 out of 5"><span class="pip on-slate"></span><span class="pip on-slate"></span><span class="pip on-slate"></span><span class="pip"></span><span class="pip"></span></span><span class="pip-score">3.0</span></td>
+                <td class="col-highlight"><span class="pip-row" aria-label="4 out of 5"><span class="pip on-patina"></span><span class="pip on-patina"></span><span class="pip on-patina"></span><span class="pip on-patina"></span><span class="pip"></span></span><span class="pip-score">4.0</span></td>
+                <td><span class="pip-row" aria-label="4 out of 5"><span class="pip on-patina"></span><span class="pip on-patina"></span><span class="pip on-patina"></span><span class="pip on-patina"></span><span class="pip"></span></span><span class="pip-score">4.0</span></td>
+              </tr>
+              <tr>
+                <td><strong>D3.</strong> Technical Soundness</td>
+                <td><span class="pip-row" aria-label="3 out of 5"><span class="pip on-slate"></span><span class="pip on-slate"></span><span class="pip on-slate"></span><span class="pip"></span><span class="pip"></span></span><span class="pip-score">3.0</span></td>
+                <td class="col-highlight"><span class="pip-row" aria-label="2.5 out of 5"><span class="pip on-vermilion"></span><span class="pip on-vermilion"></span><span class="pip on-slate"></span><span class="pip"></span><span class="pip"></span></span><span class="pip-score">2.5</span></td>
+                <td><span class="pip-row" aria-label="3 out of 5"><span class="pip on-slate"></span><span class="pip on-slate"></span><span class="pip on-slate"></span><span class="pip"></span><span class="pip"></span></span><span class="pip-score">3.0</span></td>
+              </tr>
+              <tr>
+                <td><strong>D4.</strong> Statistical Power &amp; Rigor</td>
+                <td><span class="pip-row" aria-label="3 out of 5"><span class="pip on-slate"></span><span class="pip on-slate"></span><span class="pip on-slate"></span><span class="pip"></span><span class="pip"></span></span><span class="pip-score">3.0</span></td>
+                <td class="col-highlight"><span class="pip-row" aria-label="2 out of 5"><span class="pip on-vermilion"></span><span class="pip on-vermilion"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span></span><span class="pip-score">2.0</span></td>
+                <td><span class="pip-row" aria-label="4 out of 5"><span class="pip on-patina"></span><span class="pip on-patina"></span><span class="pip on-patina"></span><span class="pip on-patina"></span><span class="pip"></span></span><span class="pip-score">4.0</span></td>
+              </tr>
+              <tr>
+                <td><strong>D5.</strong> Clarity &amp; 8-Page Fit</td>
+                <td><span class="pip-row" aria-label="4 out of 5"><span class="pip on-patina"></span><span class="pip on-patina"></span><span class="pip on-patina"></span><span class="pip on-patina"></span><span class="pip"></span></span><span class="pip-score">4.0</span></td>
+                <td class="col-highlight"><span class="pip-row" aria-label="3 out of 5"><span class="pip on-slate"></span><span class="pip on-slate"></span><span class="pip on-slate"></span><span class="pip"></span><span class="pip"></span></span><span class="pip-score">3.0</span></td>
+                <td><span class="pip-row" aria-label="3 out of 5"><span class="pip on-slate"></span><span class="pip on-slate"></span><span class="pip on-slate"></span><span class="pip"></span><span class="pip"></span></span><span class="pip-score">3.0</span></td>
+              </tr>
+              <tr>
+                <td><strong>D6.</strong> Execution Risk</td>
+                <td><span class="pip-row" aria-label="3 out of 5"><span class="pip on-slate"></span><span class="pip on-slate"></span><span class="pip on-slate"></span><span class="pip"></span><span class="pip"></span></span><span class="pip-score">3.0</span></td>
+                <td class="col-highlight"><span class="pip-row" aria-label="2 out of 5"><span class="pip on-vermilion"></span><span class="pip on-vermilion"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span></span><span class="pip-score">2.0</span></td>
+                <td><span class="pip-row" aria-label="3.5 out of 5"><span class="pip on-patina"></span><span class="pip on-patina"></span><span class="pip on-patina"></span><span class="pip on-slate"></span><span class="pip"></span></span><span class="pip-score">3.5</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- PRIOR ART GAP TABLE -->
+      <section id="prior-art">
+        <h2>Prior Art Gap Table</h2>
+        <p>
+          Every recent social-deduction or deceptive-planning paper misses at least half of our setting: either they strip away continuous 2D spatial mechanics (FOV, lights-out, doors, vents), rely on biased LLM judges/teachers, stay purely exploratory without a Game-AI method, or plan only prospectively without active occlusion.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Prior Work</th>
+                <th scope="col">Venue</th>
+                <th scope="col">Environment &amp; Mechanics</th>
+                <th scope="col">Verification / Method</th>
+                <th scope="col">Verified Gap Filled by M1 / M2 / M3</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>AmongAgents</strong><br><span style="font-size:0.8rem;color:var(--ks-text-muted)">Chi et al.; Golechha &amp; Garriga-Alonso</span></td>
+                <td class="mono">ACL '24 /<br>NeurIPS '25</td>
+                <td>Text 14-room graph; sabotage unimplemented (<code>TODO</code>); no doors, FOV, or vents.</td>
+                <td>Role-leaked <code>gpt-4o-mini</code> judge; linear probes &amp; SAEs on text activations.</td>
+                <td>No continuous space or spatial sabotage mechanics; LLM judge disagrees sharply with ground truth.</td>
+              </tr>
+              <tr>
+                <td><strong>QUACK</strong><br><span style="font-size:0.8rem;color:var(--ks-text-muted)">Yuan et al.</span></td>
+                <td class="mono">EMNLP '26</td>
+                <td>10-room ship graph; no raycast FOV, lights-out, closable doors, or vents.</td>
+                <td>Deterministic log fact-checking (exploratory evaluation across 3 VLMs).</td>
+                <td>Cannot separate deliberate lies from honest partial-visibility mistakes; exploratory audit rather than a Game-AI method.</td>
+              </tr>
+              <tr>
+                <td><strong>MineAmongUs</strong><br><span style="font-size:0.8rem;color:var(--ks-text-muted)">Ahn et al. ("Lies We Can See")</span></td>
+                <td class="mono">COLM '26<br>Workshop</td>
+                <td>3D Minecraft space (8 players); <strong>no sabotage, no vents, no closable doors</strong>.</td>
+                <td>VLM agents; returned to human-seeded LLM judge over game logs.</td>
+                <td>Lacks spatial sabotage/occlusion mechanics and relies on an LLM judge rather than deterministic egocentric verification.</td>
+              </tr>
+              <tr>
+                <td><strong>Poglitsch &amp; Pirker</strong><br><span style="font-size:0.8rem;color:var(--ks-text-muted)">Compact LMs in Social Deduction</span></td>
+                <td class="mono">IEEE CoG '26</td>
+                <td>Text-based social deduction games without continuous 2D raycast occlusion or sabotage.</td>
+                <td>Trains compact LMs for strategic reasoning using teacher / LLM supervision.</td>
+                <td><code>VeriPlay</code> (M2) replaces teacher distillation and LLM judges with deterministic 2D game-engine &amp; <code>truth_check</code> rewards.</td>
+              </tr>
+              <tr>
+                <td><strong>Masters &amp; Sardiña</strong><br><span style="font-size:0.8rem;color:var(--ks-text-muted)">Deceptive Path-Planning (DPP)</span></td>
+                <td class="mono">IJCAI '17</td>
+                <td>Static goal-recognition maps; single-agent prospective pathfinding.</td>
+                <td>Forward simulation/dissimulation up to the Last Deceptive Point (LDP).</td>
+                <td>Prospective only — no active occlusion (lights-out/doors) and no <em>retrospective</em> walk-only alibi preservation after secret vent teleports (<code>StealthPlan</code>, M3).</td>
+              </tr>
+              <tr class="row-highlight">
+                <td><strong>Our Directions</strong><br><span style="font-size:0.8rem;color:var(--ks-patina-ink)">M1 · M2 · M3</span></td>
+                <td class="mono">IEEE CoG '27<br>(Target)</td>
+                <td><strong>Continuous-2D space</strong> with raycast FOV, lights-out, closable doors, and vents.</td>
+                <td><strong>M1</strong> external alibi card · <strong>M2</strong> verifier-trained 8B–9B · <strong>M3</strong> retrospective DPP + occlusion.</td>
+                <td>Bridges continuous-2D spatial mechanics + deterministic world-vs.-egocentric ground truth with a genuine Game-AI method.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- FIXED GROUNDED RUBRIC (COG-RUBRIC-v1.0) -->
+      <section id="rubric">
+        <h2>Fixed Grounded Review Rubric (<code>COG-RUBRIC-v1.0</code>)</h2>
+        <p>
+          Grounded in official IEEE CoG full-paper review standards (8 double-column pages incl. references, <code>-3</code> to <code>+3</code> scale) and lab policy. Every zero-history blind reviewer scores <strong>3 Binary Hard Gates</strong> and <strong>6 Anchored Dimensions (1–5)</strong>, then computes the final verdict strictly via deterministic math — zero subjective override permitted.
+        </p>
+
+        <div class="gates-grid">
+          <div class="gate-item">
+            <div class="gate-code">GATE G1 · BINARY PASS / FAIL</div>
+            <div class="gate-title">Methodological Substance</div>
+            <div>Must propose and evaluate a concrete AI method, algorithm, training procedure, or agent architecture — never a pure testbed or purely exploratory audit.</div>
+          </div>
+          <div class="gate-item">
+            <div class="gate-code">GATE G2 · BINARY PASS / FAIL</div>
+            <div class="gate-title">Mathematical &amp; Construct Validity</div>
+            <div>Free of fatal logical contradictions, oracle/data leakage, broken statistical constructs, or invalid ground-truth definitions.</div>
+          </div>
+          <div class="gate-item">
+            <div class="gate-code">GATE G3 · BINARY PASS / FAIL</div>
+            <div class="gate-title">13-Week Solo Feasibility</div>
+            <div>Executable, debuggable, and writable in ≤ 8 IEEE double-column pages within 13 weeks by one student (RTX 5060 8 GB + Colab Pro / modest API budget).</div>
+          </div>
+        </div>
+
+        <details class="drawer">
+          <summary>
+            <span>Expand Full 6 Anchored Dimensions (<code>D1–D6</code>) &amp; Deterministic Verdict Math</span>
+            <svg class="drawer-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 7.5 L10 12.5 L15 7.5"/>
+            </svg>
+          </summary>
+          <div class="drawer-body">
+            <div class="table-wrap" style="margin-top:0">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Dimension</th>
+                    <th scope="col">1 (Fail)</th>
+                    <th scope="col">2 (Weak)</th>
+                    <th scope="col">3 (Solid)</th>
+                    <th scope="col">4 (Strong)</th>
+                    <th scope="col">5 (Gold)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>D1. CoG Venue Fit</strong></td>
+                    <td>Pure NLP/safety unrelated to game mechanics.</td>
+                    <td>Game is only a text wrapper; space doesn't matter.</td>
+                    <td>Playable game, mostly generic ML contribution.</td>
+                    <td>Grounded in 2D FOV, sabotage, stealth matching CoG '25–26.</td>
+                    <td>Unmistakable core CoG Game-AI problem unique to playable games.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>D2. Novelty vs. '25–26 Art</strong></td>
+                    <td>Already published identically.</td>
+                    <td>Trivial tweak with obvious outcome.</td>
+                    <td>Clean adaptation to a new spatial setting with non-obvious questions.</td>
+                    <td>Clear, defensible novel mechanism, reward, or hybrid filling a 2026 gap.</td>
+                    <td>Breakthrough paradigm-defining method.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>D3. Soundness &amp; Baselines</strong></td>
+                    <td>Fatal math/eval flaw or missing core baselines.</td>
+                    <td>Major confound or strawman invalidating main claim.</td>
+                    <td>Mostly sound; minor baseline gaps fixable without redesign.</td>
+                    <td>Clean, unconfounded comparisons + targeted mechanism ablations.</td>
+                    <td>Airtight formalization, zero confounds, full sensitivity checks.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>D4. Statistical Rigor</strong></td>
+                    <td>Grossly underpowered or statistically invalid.</td>
+                    <td>Marginal power or missing generalization checks.</td>
+                    <td>Adequately powered with proper CIs/seeds and honest scope.</td>
+                    <td>Well-powered paired/multi-seed design, held-out maps/opponents.</td>
+                    <td>Pre-registered tests + independent human and automated validation.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>D5. Clarity &amp; 8-Page Fit</strong></td>
+                    <td>Over-engineered kitchen sink (11+ pp.).</td>
+                    <td>Crowded (~9–10 pp.); competing sub-experiments.</td>
+                    <td>Fits 8 pp. tightly; one small trim improves clarity.</td>
+                    <td>Single clear focus fitting ≤ 7 pp. content + 1 pp. refs.</td>
+                    <td>Textbook-clean 8-page paper; every figure serves one thesis.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>D6. Execution Risk</strong></td>
+                    <td>Unverified compute, unbuilt assets, unstable loop.</td>
+                    <td>High risk (VRAM spill, RL collapse) threatening deadline.</td>
+                    <td>Realistic in 13 weeks with disciplined engineering + fallback.</td>
+                    <td>Built on tested codebase, verified compute timings, low risk.</td>
+                    <td>Fast, deterministic, immediately executable pipeline.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h4>Deterministic Verdict Formula (<code>Mean = avg(D1..D6)</code>, <code>Min = min(D1..D6)</code>)</h4>
+            <ul class="formula-list">
+              <li><span><code>≥ 2 Gates FAIL</code> OR (<code>any Gate FAIL</code> &amp; <code>Mean &lt; 2.2</code>)</span> <span class="tag tag-vermilion">Strong Reject (-3)</span></li>
+              <li><span><code>any Gate FAIL</code> OR <code>Min == 1</code></span> <span class="tag tag-vermilion">Reject (-2)</span></li>
+              <li><span><code>Min == 2</code> OR <code>Mean &lt; 3.0</code></span> <span class="tag tag-vermilion">Weak Reject (-1)</span></li>
+              <li><span><code>3.0 ≤ Mean &lt; 3.4</code> AND <code>Min ≥ 3</code></span> <span class="tag tag-slate">Borderline (0)</span></li>
+              <li><span><code>3.4 ≤ Mean &lt; 4.0</code> AND <code>Min ≥ 3</code></span> <span class="tag tag-patina">Weak Accept (+1)</span></li>
+              <li><span><code>4.0 ≤ Mean &lt; 4.6</code> AND <code>Min ≥ 4</code></span> <span class="tag tag-patina">Accept (+2)</span></li>
+              <li><span><code>Mean ≥ 4.6</code> AND <code>Min ≥ 4</code></span> <span class="tag tag-patina">Strong Accept (+3)</span></li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <!-- 15-ROUND BLIND AUDIT EVOLUTION -->
+      <section id="audit">
+        <h2>Blind Cold-Review Evolution (15 Rounds → M1 / M2 / M3)</h2>
+        <p>
+          Early multi-turn reviewers drifted from skeptical to <code>CONVINCED</code> across three turns of rebuttal — yet sending that exact same "convinced" draft to brand-new zero-history cold reviewers immediately returned dual <code>STRONG REJECT</code>. From that point forward, every single idea was audited <strong>one-shot, strictly blind, zero-history, with no defense</strong>.
+        </p>
+
+        <div class="phase-strip">
+          <div class="phase-block">
+            <span class="phase-range">Rounds 1 – 12</span>
+            <div class="phase-title">12 Consecutive Strong Rejects</div>
+            <div><span class="tag tag-vermilion">Strong Reject (-3)</span></div>
+            <p>
+              Caught NLP venue mismatch, collider bias, leave-one-out Bayesian framing bugs, a 500× autocorrelation bug, the LLM-vs-Symbolic paradox, and an over-engineering spiral (variational ELBO + 57 maps).
+            </p>
+          </div>
+          <div class="phase-block">
+            <span class="phase-range">Rounds 13 – 15</span>
+            <div class="phase-title">Testbed &amp; Benchmark Jump</div>
+            <div><span class="tag tag-vermilion">Weak Reject (-1)</span></div>
+            <p>
+              Simplifying to repo-grounded benchmarks, paired 6-LLM runs, and structured JSON claims broke out of <code>STRONG REJECT</code> — then parked because IEEE CoG and lab policy require a genuine Game-AI method, not a pure testbed.
+            </p>
+          </div>
+          <div class="phase-block">
+            <span class="phase-range">Method-Driven Pivots</span>
+            <div class="phase-title">M2 → M1 → M3 Breakthrough</div>
+            <div><span class="tag tag-patina">Dual Weak Accept (+1)</span></div>
+            <p>
+              Under fixed <code>COG-RUBRIC-v1.0</code>: <strong>M2 VeriPlay</strong> scored <code>3.00 / 2.83</code> (top novelty), <strong>M1 SpatioMem</strong> hit Dual <code>BORDERLINE (3.33 / 3.33)</code>, and <strong>M3 StealthPlan</strong> broke through to Dual <code>WEAK ACCEPT (3.83 / 3.67)</code>.
+            </p>
+          </div>
+        </div>
+
+        <details class="drawer">
+          <summary>
+            <span>Inspect Full 15-Round Zero-History Audit Log</span>
+            <svg class="drawer-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 7.5 L10 12.5 L15 7.5"/>
+            </svg>
+          </summary>
+          <div class="drawer-body">
+            <div class="table-wrap" style="margin:0">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">#</th>
+                    <th scope="col">Direction Family</th>
+                    <th scope="col">CoG AC</th>
+                    <th scope="col">ML / Eval</th>
+                    <th scope="col">Key Catch / Why Pivoted</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td class="num">1</td><td>5-class LLM Deception Audit + Info Ladder</td><td><span class="tag tag-vermilion">Strong Reject</span></td><td><span class="tag tag-vermilion">Strong Reject</span></td><td>CoG venue mismatch ("NLP/safety critique"); LLM claim extractor breaks deterministic ground truth; 10+ page bloat.</td></tr>
+                  <tr><td class="num">2</td><td>1-LLM Infiltrator vs. 5 Scripted Bots</td><td><span class="tag tag-vermilion">Strong Reject</span></td><td><span class="tag tag-vermilion">Strong Reject</span></td><td>Strips verbal social deduction; binary win-rate underpowered (<code>SE ≈ 10–11 pp</code>); 1.5 s polling blows up cost 5–10×.</td></tr>
+                  <tr><td class="num">3</td><td>1-LLM vs. Timer-Bot Cross-Agent DiD</td><td><span class="tag tag-vermilion">Strong Reject</span></td><td><span class="tag tag-vermilion">Weak Reject</span></td><td>Cross-agent DiD is policy-confounded; conditioning unwitnessed kills on <code>kills ≥ 1</code> creates collider bias.</td></tr>
+                  <tr><td class="num">4</td><td>1-LLM + Spatial Affordance Scaffold</td><td><span class="tag tag-vermilion">Strong Reject</span></td><td><span class="tag tag-vermilion">Strong Reject</span></td><td>Action-tick opportunity-cost confound; oracle feature leakage inside scaffold; still no dialogue.</td></tr>
+                  <tr><td class="num">5</td><td>6-LLM + Egocentric A* Alibi Checker</td><td><span class="tag tag-vermilion">Strong Reject</span></td><td><span class="tag tag-vermilion">Strong Reject</span></td><td>Regex vs. structured-field catch-22; disabling thinking cripples baselines; sight-trigger API call storms.</td></tr>
+                  <tr><td class="num">6</td><td>6-LLM + Symbolic Rule-Bot Control</td><td><span class="tag tag-vermilion">Strong Reject</span></td><td><span class="tag tag-vermilion">Strong Reject</span></td><td>Confounds nav + speech + voting simultaneously; exposes the <strong>LLM-vs-Symbolic Paradox</strong>.</td></tr>
+                  <tr><td class="num">7</td><td>6-LLM + Dual-Frontier 2D Occupancy Filter</td><td><span class="tag tag-vermilion">Strong Reject</span></td><td><span class="tag tag-vermilion">Strong Reject</span></td><td>Walk-only reachability falsely exonerates venting killers; grid dilation compounds speed; wall-hugging blind spots.</td></tr>
+                  <tr><td class="num">8</td><td>6-LLM + Occupancy + Ejection Margin Metric</td><td><span class="tag tag-vermilion">Strong Reject</span></td><td><span class="tag tag-vermilion">Strong Reject</span></td><td>Metric ties Task Win (<code>0.0</code>) with Slaughter Loss (<code>0.0</code>); live LLM power still too low for small lifts.</td></tr>
+                  <tr><td class="num">9</td><td>Pure Game AI: Continuous Geodesic FMM</td><td><span class="tag tag-vermilion">Strong Reject</span></td><td><span class="tag tag-vermilion">Strong Reject</span></td><td>Static FMM invalid under moving visibility cones; 24k games too bloated; naive Bayes inverse crime.</td></tr>
+                  <tr><td class="num">10</td><td>Pure Game AI: Discrete 3-Segment F-B Smoother</td><td><span class="tag tag-vermilion">Strong Reject</span></td><td><span class="tag tag-vermilion">Strong Reject</span></td><td>Fatal math bug: leave-one-out likelihood dropping systematically frames body reporters &amp; talkative innocents.</td></tr>
+                  <tr><td class="num">11</td><td>Factored-2D HMM + Active-Occupancy Routing</td><td><span class="tag tag-vermilion">Strong Reject</span></td><td><span class="tag tag-vermilion">Strong Reject</span></td><td><strong>500× autocorrelation bug</strong> on 1 Hz visibility marginals; unarmed crew chasing suspects is game-theoretically backwards.</td></tr>
+                  <tr><td class="num">12</td><td>Variational Chain-Structured ELBO</td><td><span class="tag tag-vermilion">Strong Reject</span></td><td><span class="tag tag-vermilion">Strong Reject</span></td><td>Coupled pairwise sightings break <code>O(T)</code> shortcut; unobserved doors break raycasts; severe over-engineering spiral.</td></tr>
+                  <tr><td class="num">13</td><td>Simple Testbed &amp; Benchmark Paper</td><td><span class="tag tag-vermilion">Weak Reject</span></td><td><span class="tag tag-vermilion">Weak Reject</span></td><td>Major jump out of Strong Reject; bundled spatial ablations and intent-laden labels remained.</td></tr>
+                  <tr><td class="num">14</td><td>Refined Testbed + 1-Factor Ablation</td><td><span class="tag tag-vermilion">Weak Reject</span></td><td><span class="tag tag-vermilion">Weak Reject</span></td><td><code>1-LLM vs. 5-Bots</code> breaks persuasion; PettingZoo shipped untested by RL; free-text regex brittle.</td></tr>
+                  <tr><td class="num">15</td><td>Testbed + <code>MaskablePPO</code> + Structured <code>claims</code></td><td><span class="tag tag-vermilion">Weak Reject</span></td><td><span class="tag tag-vermilion">Weak Reject</span></td><td>Caught first-person claim vacuity + vision asymmetry bundling. Parked: CoG &amp; lab require a real Game-AI method.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+
+        <h3>Hard-Won Methodological Rules (Never Repeat)</h3>
+        <ul class="rules-grid">
+          <li><span class="rule-num">R1</span><strong>Cut complexity before patching:</strong> Stacking extra math layers multiplies edge cases and breaks the 8-page / 13-week budget.</li>
+          <li><span class="rule-num">R2</span><strong>Strictly observable epistemic labels:</strong> Never infer hidden intent from logs alone; verify strictly against the agent's exact serialized observation buffer.</li>
+          <li><span class="rule-num">R3</span><strong>Separate perceptual vs. inference claims:</strong> First-person perceptual claims (<code>saw_*</code>, <code>self_loc</code>) cannot populate <em>World-False / Epistemically-Unrefuted</em> without third-party world-inference claims.</li>
+          <li><span class="rule-num">R4</span><strong>Never drop evidence inside likelihood comparisons:</strong> Comparing likelihoods across unequal evidence sets frames talkative crewmates and body reporters.</li>
+          <li><span class="rule-num">R5</span><strong>Never multiply correlated per-tick visibility:</strong> Path survival belongs over trajectories, never independent 1 Hz Bernoulli products.</li>
+          <li><span class="rule-num">R6</span><strong>Unbundle spatial mechanics cleanly:</strong> Isolate kill reach, symmetric raycast occlusion, vision asymmetry, lights-out, doors, and vents.</li>
+          <li><span class="rule-num">R7</span><strong>Verify capability floor before main runs:</strong> Untrained local 8B–9B models fail basic sabotage logic (29 self-fixes in 6/10 games).</li>
+          <li><span class="rule-num">R8</span><strong>Always audit with zero-history cold reviewers:</strong> Never trust multi-turn reviewers argued into agreement.</li>
+        </ul>
+      </section>
+
+      <footer class="doc-footer">
+        <span>IEEE CoG 2027 Research Directions Dossier · Rubric <code>COG-RUBRIC-v1.0</code></span>
+        <span>Built as a static standalone research note</span>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+      const panels = Array.from(document.querySelectorAll('[data-panel]'));
+      const toggleAllBtn = document.getElementById('toggle-all-methods');
+      let showAll = false;
+
+      function setActiveTab(tabId, shouldScroll) {
+        showAll = false;
+        toggleAllBtn.setAttribute('aria-pressed', 'false');
+        toggleAllBtn.textContent = 'Show all 3 stacked';
+
+        tabs.forEach((btn) => {
+          const active = btn.dataset.tab === tabId;
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+          btn.tabIndex = active ? 0 : -1;
+        });
+
+        panels.forEach((panel) => {
+          panel.hidden = panel.dataset.panel !== tabId;
+        });
+
+        if (shouldScroll) {
+          const target = document.getElementById('methods');
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
+      }
+
+      tabs.forEach((btn, idx) => {
+        btn.addEventListener('click', () => setActiveTab(btn.dataset.tab, false));
+        btn.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+            e.preventDefault();
+            const dir = e.key === 'ArrowRight' ? 1 : -1;
+            const next = tabs[(idx + dir + tabs.length) % tabs.length];
+            setActiveTab(next.dataset.tab, false);
+            next.focus();
+          }
+        });
+      });
+
+      toggleAllBtn.addEventListener('click', () => {
+        showAll = !showAll;
+        toggleAllBtn.setAttribute('aria-pressed', showAll ? 'true' : 'false');
+        toggleAllBtn.textContent = showAll ? 'Back to single-tab view' : 'Show all 3 stacked';
+
+        if (showAll) {
+          panels.forEach((panel) => { panel.hidden = false; });
+        } else {
+          const activeBtn = tabs.find((t) => t.getAttribute('aria-selected') === 'true') || tabs[0];
+          setActiveTab(activeBtn.dataset.tab, false);
+        }
+      });
+
+      // Jump links from quick-compare ledger & sidebar TOC sub-links
+      document.querySelectorAll('[data-jump-tab]').forEach((el) => {
+        el.addEventListener('click', (e) => {
+          e.preventDefault();
+          const tabId = el.dataset.jumpTab;
+          setActiveTab(tabId, true);
+          const panelId = panels.find((p) => p.dataset.panel === tabId)?.id;
+          if (panelId) {
+            history.replaceState(null, '', '#' + panelId);
+          }
+        });
+      });
+
+      // Respect initial URL hash if linking directly to a method
+      const hashMap = { '#m2-veriplay': 'm2', '#m1-spatiomem': 'm1', '#m3-stealthplan': 'm3' };
+      if (hashMap[window.location.hash]) {
+        setActiveTab(hashMap[window.location.hash], false);
+      }
+
+      // Quiet scroll-spy for rail & mobile quick-jump links
+      const sections = ['overview', 'architecture', 'methods', 'matrix', 'prior-art', 'rubric', 'audit']
+        .map((id) => document.getElementById(id))
+        .filter(Boolean);
+      const navLinks = Array.from(document.querySelectorAll('.rail-link:not(.rail-sub), .mobile-nav a'));
+
+      if ('IntersectionObserver' in window && sections.length) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            const visible = entries
+              .filter((en) => en.isIntersecting)
+              .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+            if (!visible.length) return;
+            const activeId = visible[0].target.id;
+            navLinks.forEach((link) => {
+              link.classList.toggle('is-active', link.getAttribute('href') === '#' + activeId);
+            });
+          },
+          { rootMargin: '-18% 0px -65% 0px', threshold: 0.01 }
+        );
+        sections.forEach((sec) => observer.observe(sec));
+      }
+    })();
+  </script>
+</body>
+</html>
