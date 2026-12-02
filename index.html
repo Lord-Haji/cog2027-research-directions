@@ -1458,12 +1458,13 @@
     </div>
     <nav class="mobile-nav" aria-label="Quick section jump">
       <a href="#overview" class="is-active">Overview</a>
+      <a href="#m5-silenttell">M5 · SilentTell</a>
       <a href="#architecture">Game Loop</a>
       <a href="#methods">M1 · M2 · M3</a>
       <a href="#matrix">Matrix</a>
       <a href="#prior-art">Prior Art</a>
       <a href="#rubric">Rubric</a>
-      <a href="#audit">15-Round Audit</a>
+      <a href="#audit">Audit Log</a>
     </nav>
   </header>
 
@@ -1472,6 +1473,7 @@
       <div class="rail-label">Contents</div>
       <ul class="rail-list">
         <li><a class="rail-link is-active" href="#overview">Executive Overview</a></li>
+        <li><a class="rail-link" href="#m5-silenttell">M4–M7 Screening &amp; M5 · SilentTell</a></li>
         <li><a class="rail-link" href="#architecture">Game-Loop Architecture</a></li>
         <li><a class="rail-link" href="#methods">Method Deep-Dives</a></li>
         <li><a class="rail-link rail-sub" href="#m2-veriplay" data-jump-tab="m2">M2 · VeriPlay</a></li>
@@ -1608,6 +1610,98 @@
             </div>
           </article>
         </div>
+      </section>
+
+      <!-- M4–M7 EMPIRICAL SCREENING & M5 (SILENTTELL) FLAGSHIP DIRECTION -->
+      <section id="m5-silenttell">
+        <h2>M4–M7 Local CPU Screening (3,100 Games) &amp; Flagship Survivor: M5 <code>SilentTell</code></h2>
+        <p>
+          After parking M1 (<code>SpatioMem</code>, awaiting 27B+ GPU/API) and killing M3 (<code>StealthPlan</code>, <code>2.67/2.33</code> post-pilot across 1,120 games), we ran empirical kill tests on four pure-CPU Game-AI directions in the real 60-FPS KarasuEngine (branch <code>exp/m4-m7-killtests</code>, commit <code>69106db</code>, <code>1,158/1,158</code> pytest passing, <code>0</code> crashes, <code>0 / 2,082</code> noiseless geodesic alibi FPs). Three directions failed and were killed cleanly; <strong>M5 (<code>SilentTell</code>)</strong> survived 1,886 real-engine games across all 6 topologies and became the <strong>first direction in the program to earn Post-Pilot Dual <code>ACCEPT (+2)</code> (<code>4.17 / 4.00</code>, Min <code>4</code>, <code>GO AS-IS</code>)</strong> from zero-history blind auditors.
+        </p>
+
+        <div class="rubric-strip" aria-label="M5 SilentTell Round-4 Blind Post-Pilot Audit Scores">
+          <div class="reviewer-box">
+            <div class="reviewer-top">
+              <span class="reviewer-name">Blind IEEE CoG Area Chair (M5-v4 · 1,886 games)</span>
+              <span class="reviewer-mean">4.17 <span class="tag tag-patina">Accept +2 · Go As-Is</span></span>
+            </div>
+            <div class="dim-pills">
+              <span class="dim-pill score-4">G1–G3 PASS</span>
+              <span class="dim-pill score-4">D1 4</span>
+              <span class="dim-pill score-4">D2 4</span>
+              <span class="dim-pill score-5">D3 5</span>
+              <span class="dim-pill score-4">D4 4</span>
+              <span class="dim-pill score-4">D5 4</span>
+              <span class="dim-pill score-4">D6 4</span>
+            </div>
+          </div>
+          <div class="reviewer-box">
+            <div class="reviewer-top">
+              <span class="reviewer-name">Blind ML / Eval Reviewer (M5-v4 · 1,886 games)</span>
+              <span class="reviewer-mean">4.00 <span class="tag tag-patina">Accept +2 · Go As-Is</span></span>
+            </div>
+            <div class="dim-pills">
+              <span class="dim-pill score-4">G1–G3 PASS</span>
+              <span class="dim-pill score-4">D1 4</span>
+              <span class="dim-pill score-4">D2 4</span>
+              <span class="dim-pill score-4">D3 4</span>
+              <span class="dim-pill score-4">D4 4</span>
+              <span class="dim-pill score-4">D5 4</span>
+              <span class="dim-pill score-4">D6 4</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">ID</th>
+                <th scope="col">Direction</th>
+                <th scope="col">Real Games</th>
+                <th scope="col">Unvarnished Empirical Result</th>
+                <th scope="col">Verdict</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="num"><strong>M4</strong></td>
+                <td><code>DeceptionMap</code> (Map Grammar + Surrogate MAP-Elites)</td>
+                <td class="num">864</td>
+                <td>Surrogate Goodhart overshoot on fresh seeds &amp; <code>StealthPlan</code>: MAP-Elites <code>mean |SP − 0.50| = 0.188</code> vs. Random <code>0.188</code> (tie); <code>gap(G−R) = +0.167</code> vs. Random <code>+0.188</code>. Grammar retained as M5 multi-topology testbench.</td>
+                <td><span class="tag tag-vermilion">KILL</span></td>
+              </tr>
+              <tr>
+                <td class="num"><strong>M5</strong></td>
+                <td><strong><code>SilentTell</code> — <em>The Price of Blending In</em></strong></td>
+                <td class="num"><strong>1,886</strong></td>
+                <td>Zero-chat egocentric pure-motion detection (<code>PURE_MOT10</code>, train-only selected): pooled <code>N=70</code> <code>Solo − Shuffled-Solo</code> <strong><code>−37.1 pp</code> WR (<code>p = 2.4e−5</code>)</strong>, <strong><code>+50.8 pp</code> prec</strong> (<code>70.5% vs. 19.7%</code>); <code>Solo − LeastSighted</code> <strong><code>+20.5 pp</code> prec</strong> (ClusterBoot95 <code>[+6.9, +33.7]</code>, Perm <code>p = 0.0054</code>); <code>Quorum-Byz(m≥3) − PoisonNaivePool</code> <strong><code>−27.1 pp</code> (<code>p = 0.00016</code>)</strong>; Map-1 <code>CoverTask</code> reversal <strong><code>+31.4 pp</code> (<code>p = 0.0192</code>)</strong> vs. Map-2 collapse (<code>+5.7 pp</code> NS); all 4 procedural maps <code>−33</code> to <code>−50 pp</code>, <code>0/1,506</code> geodesic alibi FPs.</td>
+                <td><span class="tag tag-patina">GO · Dual Accept +2</span></td>
+              </tr>
+              <tr>
+                <td class="num"><strong>M6</strong></td>
+                <td><code>InfoWatch</code> (Cameras / Vitals / Admin Active Sensing)</td>
+                <td class="num">210</td>
+                <td>Fixed console shifts crippled crew task speed &amp; fed solo ambushes: <code>Greedy</code> Fin WR rose <code>81.8% → 96.4%</code>, crew task wins dropped <code>5 → 1</code>, Vitals precision <code>50%</code> (<code>3/6</code>).</td>
+                <td><span class="tag tag-vermilion">KILL</span></td>
+              </tr>
+              <tr>
+                <td class="num"><strong>M7</strong></td>
+                <td><code>DuoDeceive</code> (9p <code>2v7</code> Coordinated Double-Kills)</td>
+                <td class="num">140</td>
+                <td><code>2v7</code> baseline ceiling saturated: independent <code>Greedy</code> pair already hit <code>100.0%</code> Fin WR (<code>32/32</code>) / <code>91.4%</code> All WR vs. <code>BuddySystemCrew</code>.</td>
+                <td><span class="tag tag-vermilion">KILL</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Locked IEEE CoG 2027 Confirmatory Plan for M5 (<code>SilentTell</code>)</h3>
+        <ul>
+          <li><strong>Three Tightly Scoped RQs:</strong> (RQ1) Zero-chat <code>PURE_MOT10</code> detection vs. <code>alibi</code>, <code>NearBody</code>, matched-abstain <code>Shuffled-Solo</code>, <code>LeastSighted</code>, and matched-aggregation dwell ablation (<code>All16-Solo</code> / <code>All16-NaivePool</code>); (RQ2) <em>Sharing–Mimicry–Byzantine Dilemma</em> &amp; Proposition 1 sightline-graph median containment (<code>m_u ≥ 2f + 1 = 3</code>, empirically explaining sparse Map 1 <code>33%</code> quorum vs. compact Map 2 <code>89%</code> quorum); (RQ3) Topology-dependent mimicry equilibrium (<code>CoverTask(λ)</code>, <code>λ ∈ {0, 0.5, 1}</code>) via bootstrapped policy-restricted <code>6×6</code> empirical Nash equilibria.</li>
+          <li><strong>Reconciled Two-Grid Architecture (<code>13,200</code> games · locked seeds <code>1001..1100</code> · ~6.6h local CPU):</strong> Grid A (<code>8,200</code> games: <code>13</code> cells × <code>6</code> topologies × <code>N=100</code> + <code>400</code>-game Map 2 → Map 1 reverse transfer); Grid B (<code>5,000</code> incremental games on Maps 1 &amp; 2: rational <code>6×6</code> Nash matrix + cross-<code>λ</code>/cross-map <code>Adaptive-Solo</code> + <code>800</code>-game matched dwell ablation; offline-only <code>LogReg</code> vs. <code>GBT/MLP</code> check).</li>
+          <li><strong>Pre-Registered H1 Inference:</strong> Primary Family H1 (<code>m = 4</code> Holm-Bonferroni, strictly pooled across the <strong>5 unseen held-out maps <code>N = 500</code></strong> alongside per-topology stratified effects, paired-seed 10k cluster bootstrap/permutation precision tests, and <code>timeout = 0.5</code> + Manski worst-case bounds). Strict 8.0-page IEEE CoG layout verified by both blind auditors.</li>
+        </ul>
       </section>
 
       <!-- ARCHITECTURE DIAGRAM -->
@@ -2724,7 +2818,7 @@
       }
 
       // Quiet scroll-spy for rail & mobile quick-jump links
-      const sections = ['overview', 'architecture', 'methods', 'matrix', 'prior-art', 'rubric', 'audit']
+      const sections = ['overview', 'm5-silenttell', 'architecture', 'methods', 'matrix', 'prior-art', 'rubric', 'audit']
         .map((id) => document.getElementById(id))
         .filter(Boolean);
       const navLinks = Array.from(document.querySelectorAll('.rail-link:not(.rail-sub), .mobile-nav a'));
